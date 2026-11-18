@@ -4,10 +4,14 @@
 -- Mô hình:
 --   app_users : một dòng / tài khoản (tạo tự động khi đăng ký), trạng thái pending → active → locked, vai trò, lý lịch (profile).
 --   app_data  : mọi dữ liệu khác, theo "collection": records (hồ sơ), supports (yêu cầu hỗ trợ), supporters (đăng ký người hỗ trợ),
---               cards (thẻ hỗ trợ), ratings (đánh giá — chỉ quản trị xem), notices (thông báo), notifications, log, settings.
+--               cards (thẻ hỗ trợ), ratings (đánh giá — chỉ quản trị xem), notices (thông báo), notifications, log, settings,
+--               declarations (kê khai bài báo để nhận hỗ trợ — ảnh minh chứng nằm ở Storage, bucket "minh-chung").
 --               Cột readers = những người được xem dòng đó (chủ nhiệm, thành viên, người gửi, người hỗ trợ được giao...).
 -- Quyền (RLS) khớp với App.canSee trong assets/js/app.js:
 --   quản trị, điều phối, lãnh đạo xem mọi hồ sơ và yêu cầu; người khác chỉ xem dòng có tên mình trong readers.
+--   Kê khai bài báo: người khai xem / sửa (khi đang chờ kiểm tra hoặc cần bổ sung) bài của mình; quản trị kiểm tra, xác nhận,
+--   yêu cầu bổ sung, từ chối, ghi đã chi; lãnh đạo chỉ xem.
+-- Chạy lại cả tệp khi nâng cấp phiên bản: các lệnh đều chạy lại được, không xóa dữ liệu.
 
 -- ============ Bảng ============
 create table if not exists public.app_users (
@@ -20,7 +24,7 @@ create table if not exists public.app_users (
 );
 
 create table if not exists public.app_data (
-  collection text not null check (collection in ('records', 'supports', 'supporters', 'cards', 'ratings', 'notices', 'notifications', 'log', 'settings')),
+  collection text not null,
   id         text not null,
   data       jsonb not null,
   readers    uuid[] not null default '{}',
@@ -29,6 +33,10 @@ create table if not exists public.app_data (
   primary key (collection, id)
 );
 create index if not exists app_data_readers_idx on public.app_data using gin (readers);
+-- danh sách collection hợp lệ (tạo lại để bản cài đặt cũ cũng nhận collection mới)
+alter table public.app_data drop constraint if exists app_data_collection_check;
+alter table public.app_data add constraint app_data_collection_check check (collection in
+  ('records', 'supports', 'supporters', 'cards', 'ratings', 'notices', 'notifications', 'log', 'settings', 'declarations'));
 
 -- ============ Hàm kiểm tra quyền (security definer để không vòng lặp RLS) ============
 create or replace function public.is_active() returns boolean
@@ -105,6 +113,49 @@ drop trigger if exists guard_supporters on public.app_data;
 create trigger guard_supporters before insert or update on public.app_data
   for each row execute function public.guard_supporters();
 
+-- Kê khai bài báo: người khai chỉ gửi mới (chờ kiểm tra), sửa / bổ sung / rút khi đang "chờ kiểm tra" hoặc "cần bổ sung",
+-- không tự ghi kết quả kiểm tra (review), không đổi người khai, không thêm người xem. Quản trị viên làm mọi bước kiểm tra.
+create or replace function public.guard_declarations() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  old_status text := coalesce(case when tg_op = 'UPDATE' then old.data ->> 'status' end, '');
+  new_status text := coalesce(new.data ->> 'status', '');
+begin
+  if new.collection <> 'declarations' or auth.uid() is null or public.has_role('quan_tri') then
+    return new;
+  end if;
+  if new.data ->> 'ownerId' is distinct from auth.uid()::text
+     or (tg_op = 'UPDATE' and old.data ->> 'ownerId' is distinct from auth.uid()::text) then
+    raise exception 'Chỉ được kê khai bài báo của chính mình';
+  end if;
+  if new.readers is distinct from array[auth.uid()] then
+    raise exception 'Kê khai chỉ người khai và quản trị viên được xem';
+  end if;
+  if tg_op = 'INSERT' then
+    if new_status <> 'cho_kiem_tra' then
+      raise exception 'Kê khai mới phải ở trạng thái chờ kiểm tra';
+    end if;
+    if coalesce(new.data -> 'review', '{}'::jsonb) not in ('{}'::jsonb, 'null'::jsonb) then
+      raise exception 'Kết quả kiểm tra do quản trị viên ghi';
+    end if;
+  else
+    if old_status not in ('cho_kiem_tra', 'can_bo_sung') then
+      raise exception 'Kê khai đã được nhận kiểm tra hoặc đã có kết quả — không sửa được nữa (tải lại trang để xem)';
+    end if;
+    if new_status not in ('cho_kiem_tra', 'da_rut') then
+      raise exception 'Trạng thái kê khai do quản trị viên quyết định';
+    end if;
+    if (new.data -> 'review') is distinct from (old.data -> 'review') then
+      raise exception 'Kết quả kiểm tra do quản trị viên ghi (tải lại trang rồi thử lại)';
+    end if;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists guard_declarations on public.app_data;
+create trigger guard_declarations before insert or update on public.app_data
+  for each row execute function public.guard_declarations();
+
 -- ============ RLS ============
 alter table public.app_users enable row level security;
 alter table public.app_data  enable row level security;
@@ -130,6 +181,7 @@ create policy data_select on public.app_data for select to authenticated using (
     or (collection = 'cards' and (public.has_role('quan_tri') or public.has_role('dieu_phoi') or auth.uid() = any (readers)))
     or (collection = 'notifications' and auth.uid() = any (readers))
     or (collection in ('ratings', 'log') and public.has_role('quan_tri'))
+    or (collection = 'declarations' and (public.has_role('quan_tri') or public.has_role('lanh_dao') or auth.uid() = any (readers)))
   ));
 
 -- app_data: thêm mới
@@ -142,6 +194,7 @@ create policy data_insert on public.app_data for insert to authenticated with ch
     or (collection = 'ratings' and data ->> 'by' = auth.uid()::text)
     or (collection = 'notices' and (public.has_role('quan_tri') or public.has_role('dieu_phoi')))
     or (collection in ('cards', 'settings') and public.has_role('quan_tri'))
+    or (collection = 'declarations' and (public.has_role('quan_tri') or auth.uid() = any (readers)))  -- chi tiết: guard_declarations
   ));
 
 -- app_data: sửa. Với hồ sơ / yêu cầu: ai đang có tên trong readers thì sửa được, và sau khi sửa vẫn phải còn tên mình
@@ -154,6 +207,7 @@ create policy data_update on public.app_data for update to authenticated using (
     or (collection = 'notifications' and auth.uid() = any (readers))
     or (collection = 'notices' and (public.has_role('quan_tri') or public.has_role('dieu_phoi')))
     or (collection in ('cards', 'settings') and public.has_role('quan_tri'))
+    or (collection = 'declarations' and (public.has_role('quan_tri') or auth.uid() = any (readers)))  -- chi tiết: guard_declarations
   ));
 
 -- app_data: xóa (chỉ thông báo, bởi quản trị / điều phối)
@@ -197,10 +251,52 @@ drop trigger if exists app_audit_trg on public.app_data;
 create trigger app_audit_trg after insert or update or delete on public.app_data
   for each row execute function public.app_audit_fn();
 
+-- ============ Cấp mã tự động (HS-001, YC-001, KK-001…) ============
+-- Cấp ở máy chủ vì người dùng thường không xem được mọi dòng nên không tự tính được số kế tiếp mà không trùng.
+create table if not exists public.app_counters (prefix text primary key, last integer not null default 0);
+alter table public.app_counters enable row level security;  -- không có policy: chỉ đọc / ghi qua hàm next_code
+
+create or replace function public.next_code(p text) returns text
+language plpgsql volatile security definer set search_path = public as $$
+declare
+  m integer;
+  n integer;
+begin
+  if not public.is_active() then raise exception 'Tài khoản chưa được kích hoạt'; end if;
+  if p not in ('HS-', 'YC-', 'KK-') then raise exception 'Tiền tố mã không hợp lệ'; end if;
+  select coalesce(max(((regexp_match(id, '^' || p || '([0-9]{1,9})$'))[1])::integer), 0) into m
+    from public.app_data where id like p || '%';
+  insert into public.app_counters as c (prefix, last) values (p, m + 1)
+    on conflict (prefix) do update set last = greatest(c.last, m) + 1
+    returning last into n;
+  return p || lpad(n::text, 3, '0');
+end $$;
+revoke all on function public.next_code(text) from public;
+grant execute on function public.next_code(text) to authenticated;
+
+-- ============ Ảnh minh chứng kê khai (Supabase Storage, bucket riêng tư "minh-chung") ============
+-- Tệp nằm ở <id người khai>/<tên tệp>. Người khai tải lên / xem / xóa tệp của mình; quản trị viên, lãnh đạo xem mọi tệp.
+-- Ứng dụng tự nén ảnh và chỉ gửi JPG, PNG, WebP, GIF hoặc PDF, tối đa 10 MB / tệp.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('minh-chung', 'minh-chung', false, 10485760, array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists minh_chung_select on storage.objects;
+create policy minh_chung_select on storage.objects for select to authenticated using (
+  bucket_id = 'minh-chung' and public.is_active() and (
+    (storage.foldername(name))[1] = auth.uid()::text or public.has_role('quan_tri') or public.has_role('lanh_dao')));
+drop policy if exists minh_chung_insert on storage.objects;
+create policy minh_chung_insert on storage.objects for insert to authenticated with check (
+  bucket_id = 'minh-chung' and public.is_active() and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists minh_chung_delete on storage.objects;
+create policy minh_chung_delete on storage.objects for delete to authenticated using (
+  bucket_id = 'minh-chung' and public.is_active() and ((storage.foldername(name))[1] = auth.uid()::text or public.has_role('quan_tri')));
+
 -- ============ Cấu hình ban đầu (sửa danh sách khoa cho đúng) ============
 insert into public.app_data (collection, id, data, readers) values ('settings', 'settings', '{
   "units": ["Khoa Y – Dược", "Khoa Kinh tế", "Phòng KHCN & HTQT"],
   "staleDays": 30, "soonDays": 7, "triageWorkdays": 5, "resubmitDays": 30, "holidays": [],
+  "rewardRates": {"Q1": 0, "Q2": 0, "Q3": 0, "Q4": 0, "khong": 0, "trong_nuoc": 0, "coAuthorPct": 100},
   "supportTypes": [
     {"code": "y_tuong", "label": "Phát triển ý tưởng", "needsCard": false}, {"code": "de_cuong", "label": "Hoàn thiện đề cương", "needsCard": false},
     {"code": "thong_ke", "label": "Thống kê – phân tích", "needsCard": true}, {"code": "dao_duc", "label": "Đạo đức – dữ liệu", "needsCard": false},
@@ -216,3 +312,4 @@ on conflict (collection, id) do nothing;
 --    (thay email) để kích hoạt và gán vai trò quản trị:
 -- update public.app_users set status = 'active', roles = '{quan_tri,dieu_phoi}' where email = 'ten@truong.edu.vn';
 -- 3) Từ đó, quản trị viên duyệt các tài khoản khác ngay trong trang Quản trị.
+-- 4) Nhập mức hỗ trợ bài báo theo quy chế ở Quản trị › Danh mục (mặc định 0 đ = chưa đặt mức).

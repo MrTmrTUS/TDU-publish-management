@@ -186,7 +186,14 @@
           <form id="types"><div class="table-wrap"><table><thead><tr><th>Mã</th><th>Tên</th><th>Cần thẻ</th></tr></thead><tbody id="typeRows">
           ${st.supportTypes.map((t, i) => `<tr><td class="code">${esc(t.code)}</td><td><input name="label-${i}" value="${esc(t.label)}" required></td><td><input type="checkbox" name="card-${i}"${t.needsCard ? " checked" : ""}></td></tr>`).join("")}</tbody></table></div>
           <div class="form-grid" style="margin-top:10px"><div class="field"><label for="newType">Thêm loại mới</label><input id="newType" name="newType" placeholder="Tên loại hỗ trợ"></div></div>
-          <div style="margin-top:10px"><button class="btn primary">Lưu loại hỗ trợ</button></div></form></section></div>`;
+          <div style="margin-top:10px"><button class="btn primary">Lưu loại hỗ trợ</button></div></form></section></div>
+        <section class="card" style="margin-top:16px"><h2>Mức hỗ trợ bài báo theo quy chế</h2>
+          <p class="card-sub">Dùng để gợi ý mức hỗ trợ khi quản trị viên xác nhận kê khai (vẫn sửa được từng trường hợp). Nhập đúng các mức trong quy chế của Trường.</p>
+          <form id="rates" class="form-grid">${[["Q1", "Scopus / WoS — Q1"], ["Q2", "Scopus / WoS — Q2"], ["Q3", "Scopus / WoS — Q3"], ["Q4", "Scopus / WoS — Q4"],
+            ["khong", "Scopus / WoS chưa có hạng Q"], ["trong_nuoc", "Tạp chí trong nước (danh mục HĐGSNN)"]].map(([k, l]) =>
+            `<div class="field"><label for="rate-${k}">${esc(l)} (đồng)</label><input id="rate-${k}" name="${k}" type="number" min="0" step="100000" value="${Number(st.rewardRates[k] || 0)}"></div>`).join("")}
+            <div class="field"><label for="rate-co">Đồng tác giả nhận (% mức trên)</label><input id="rate-co" name="coAuthorPct" type="number" min="0" max="100" value="${Number(st.rewardRates.coAuthorPct == null ? 100 : st.rewardRates.coAuthorPct)}"></div>
+            <div class="field full"><div><button class="btn primary">Lưu mức hỗ trợ</button></div></div></form></section>`;
       const normDate = v => { let m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`; m = v.match(/^\d{4}-\d{2}-\d{2}$/); return m ? v : null; };
       el.querySelector("#cfg").addEventListener("submit", async e => { e.preventDefault(); const fm = e.target;
         const num = k => { const v = Number(fm.elements[k].value); return fm.elements[k].value !== "" && v >= 0 ? v : DEFAULT_SETTINGS[k]; };
@@ -198,11 +205,16 @@
         const nt = fm.elements.newType.value.trim();
         if (nt) types.push({ code: "loai_" + Date.now().toString(36), label: nt, needsCard: false });
         await S().saveSettings(Object.assign({}, S().settings(), { supportTypes: types })); await App.log("Sửa danh mục loại hỗ trợ"); done("Đã lưu loại hỗ trợ."); });
+      el.querySelector("#rates").addEventListener("submit", async e => { e.preventDefault(); const fm = e.target;
+        const rates = {};
+        ["Q1", "Q2", "Q3", "Q4", "khong", "trong_nuoc", "coAuthorPct"].forEach(k => { const raw = fm.elements[k].value.trim(), v = Number(raw); rates[k] = raw !== "" && v >= 0 ? v : DEFAULT_SETTINGS.rewardRates[k]; });
+        if (rates.coAuthorPct > 100) rates.coAuthorPct = 100;
+        await S().saveSettings(Object.assign({}, S().settings(), { rewardRates: rates })); await App.log("Sửa mức hỗ trợ bài báo theo quy chế"); done("Đã lưu mức hỗ trợ."); });
     },
     "du-lieu"(el) {
       const demo = S().mode === "demo";
       el.innerHTML = `<div class="grid g2">
-        <section class="card"><h2>Sao lưu và khôi phục</h2><p class="card-sub">Tải toàn bộ dữ liệu (không kèm mật khẩu) dạng JSON; dùng để lưu trữ định kỳ hoặc chuyển sang Supabase.</p>
+        <section class="card"><h2>Sao lưu và khôi phục</h2><p class="card-sub">Tải toàn bộ dữ liệu (không kèm mật khẩu và ảnh minh chứng) dạng JSON; dùng để lưu trữ định kỳ hoặc chuyển sang Supabase.</p>
           <div class="actions"><button class="btn" id="bk">Tải bản sao lưu (JSON)</button><label class="btn">Khôi phục từ JSON<input type="file" id="restore" accept=".json,application/json" hidden></label>
           ${demo ? `<button class="btn danger" id="reset">Đặt lại dữ liệu demo</button>` : ""}</div></section>
         <section class="card"><h2>Nhập hồ sơ từ Excel (CSV)</h2><p class="card-sub">Cột: Mã, Tên hồ sơ, Khoa, Email chủ nhiệm, Trạng thái, Hạn (DD/MM/YYYY), Việc tiếp theo, Tạp chí, Q, Nhóm. Có dòng lỗi thì không ghi dòng nào.</p>

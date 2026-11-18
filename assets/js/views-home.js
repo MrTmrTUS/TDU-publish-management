@@ -49,7 +49,11 @@
     sups.filter(x => x.supporterId === me.id && x.status === "dang_xu_ly").forEach(x => todo.push({ due: x.due, text: "Hoàn thành và bàn giao", ref: `<a href="#/ho-tro/${esc(x.id)}">${esc(x.id)}</a> ${esc(App.typeLabel(x.type))}`, kind: "Người hỗ trợ" }));
     if (App.isCoord()) sups.filter(x => x.status === "cho_duyet").forEach(x => { const f = App.supportFacts(x);
       todo.push({ due: f.triageDue, text: "Duyệt và phân công người hỗ trợ", ref: `<a href="#/ho-tro/${esc(x.id)}">${esc(x.id)}</a> ${esc(App.typeLabel(x.type))}`, kind: "Điều phối" }); });
+    App.all("declarations").filter(x => x.ownerId === me.id && x.status === "can_bo_sung").forEach(x => todo.push({ first: true, note: "Yêu cầu " + T.fmt((x.review || {}).requestedAt),
+      text: "Bổ sung kê khai bài báo: " + esc((x.review || {}).requestNote || ""), ref: `<a href="#/ke-khai/${esc(x.id)}">${esc(x.id)}</a> ${esc(x.title)}`, kind: "Kê khai bài báo" }));
     if (App.isAdmin()) {
+      const pk = App.all("declarations").filter(x => x.status === "cho_kiem_tra").length;
+      if (pk) todo.push({ first: true, due: "", text: `Kiểm tra ${pk} kê khai bài báo mới`, ref: `<a href="#/ke-khai">Kê khai bài báo › Cần xử lý</a>`, kind: "Quản trị" });
       const pu = App.users().filter(u => u.status === "pending").length, ps = App.all("supporters").filter(x => x.status === "cho_duyet").length;
       if (pu) todo.push({ due: "", text: `Duyệt ${pu} tài khoản mới`, ref: `<a href="#/quan-tri?tab=tai-khoan">Quản trị › Tài khoản</a>`, kind: "Quản trị" });
       if (ps) todo.push({ due: "", text: `Duyệt ${ps} đăng ký người hỗ trợ`, ref: `<a href="#/quan-tri?tab=nguoi-ho-tro">Quản trị › Người hỗ trợ</a>`, kind: "Quản trị" });
@@ -138,13 +142,32 @@
         <div class="table-wrap"><table><thead><tr><th>Khoa</th>${PHASES.map(([, l]) => `<th class="num">${esc(l)}</th>`).join("")}<th class="num">Quá hạn</th><th class="num">Hỗ trợ đang mở</th></tr></thead><tbody>
         ${units.map(u => { const rs = App.all("records").filter(r => r.unit === u); return `<tr><td>${esc(u)}</td>${PHASES.map(([pk]) => `<td class="num">${rs.filter(r => phaseOf(r.status) === pk).length || ""}</td>`).join("")}
           <td class="num">${dueStats(rs).qua_han || ""}</td><td class="num">${App.all("supports").filter(s => SUPPORT_OPEN.includes(s.status) && rs.some(r => r.id === s.recordId)).length || ""}</td></tr>`; }).join("")}</tbody></table></div>
-      </section>`;
+      </section>${declReport(unit)}`;
     el.querySelector("#rf").addEventListener("change", e => App.go("#/bao-cao" + (e.target.value ? "?khoa=" + encodeURIComponent(e.target.value) : "")));
     el.querySelector("#expR").onclick = () => download(`ho-so_${today}.csv`, toCsv([["Mã", "Tên", "Khoa", "Nhóm", "Chủ nhiệm", "Thành viên", "Trạng thái", "Từ ngày", "Tạp chí", "Q", "Việc tiếp theo", "Hạn", "Rủi ro", "DOI", "Cập nhật"],
       ...recs.map(r => [r.id, r.title, r.unit, r.group || "", App.userName(r.ownerId), (r.memberIds || []).map(App.userName).join("; "), statusLabel(r.status), r.statusSince || "", r.journal || "", (Q[r.quartile] || ["", ""])[1], r.nextAction || "", r.due || "", r.risk || "", r.doi || "", r.updatedAt || ""])]));
     el.querySelector("#expS").onclick = () => download(`yeu-cau-ho-tro_${today}.csv`, toCsv([["Mã", "Hồ sơ", "Loại", "Nội dung", "Người gửi", "Người hỗ trợ", "Trạng thái", "Ngày gửi", "Hạn phân công", "Ngày phân công", "Hạn hoàn thành", "Ngày bàn giao", "Ngày xác nhận"],
       ...sups.map(s => { const f = App.supportFacts(s); return [s.id, s.recordId, App.typeLabel(s.type), s.detail, App.userName(s.requesterId), App.userName(s.supporterId), (window.Domain.SS[s.status] || ["", ""])[1], s.createdAt, f.triageDue, (s.assignedAt || "").slice(0, 10), s.due || "", (s.deliveredAt || "").slice(0, 10), (s.confirmedAt || "").slice(0, 10)]; })]));
   };
+
+  /* Kê khai bài báo trong Báo cáo (quản trị viên, lãnh đạo) */
+  function declReport(unit) {
+    if (!App.isAdmin() && !App.isLeader()) return "";
+    const { DECL_Q, DECL_OPEN } = window.Domain;
+    const money = n => n ? new Intl.NumberFormat("vi-VN").format(n) + " đ" : "—";
+    const list = App.visibleDecls().filter(d => d.status !== "da_rut" && (!unit || (App.user(d.ownerId) || {}).unit === unit));
+    const okSt = ["da_xac_nhan", "da_chi_tra"], ok = list.filter(d => okSt.includes(d.status)), paid = list.filter(d => d.status === "da_chi_tra");
+    const sum = arr => arr.reduce((a, d) => a + Number((d.review || {}).amount || 0), 0);
+    const qOf = d => okSt.includes(d.status) ? (d.review || {}).verifiedQ : d.selfQ;
+    const tile = (lab, val, sub) => `<div class="tile"><div class="t-label">${esc(lab)}</div><div class="t-value">${val}</div>${sub ? `<div class="t-sub">${sub}</div>` : ""}</div>`;
+    return `<section class="card" style="margin-top:16px"><div class="card-head"><h2>Kê khai bài báo nhận hỗ trợ</h2><a class="btn sm" href="#/ke-khai?pham_vi=tat_ca">Xem tất cả kê khai</a></div>
+      <div class="grid g4">${tile("Bài đã kê khai", list.length, `${list.filter(d => d.status === "tu_choi").length} bị từ chối`)}
+        ${tile("Đang chờ xử lý", list.filter(d => DECL_OPEN.includes(d.status)).length, `${list.filter(d => d.status === "can_bo_sung").length} chờ giảng viên bổ sung`)}
+        ${tile("Đã xác nhận", ok.length, "Mức đã duyệt: " + money(sum(ok)))}${tile("Đã chi hỗ trợ", money(sum(paid)), `${paid.length} bài`)}</div>
+      <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Hạng Q (xác nhận, hoặc tự khai nếu chưa xác nhận)</th><th class="num">Bài kê khai</th><th class="num">Đã xác nhận</th><th class="num">Mức hỗ trợ đã duyệt</th></tr></thead><tbody>
+      ${DECL_Q.map(([k, l]) => { const g = list.filter(d => qOf(d) === k), gok = g.filter(d => okSt.includes(d.status));
+        return `<tr><td>${esc(l)}</td><td class="num">${g.length || ""}</td><td class="num">${gok.length || ""}</td><td class="num">${gok.length ? money(sum(gok)) : ""}</td></tr>`; }).join("")}</tbody></table></div></section>`;
+  }
 
   /* ================= Thông báo & văn bản ================= */
   App.views.notices = function (el, _m, q) {

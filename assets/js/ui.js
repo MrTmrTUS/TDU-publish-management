@@ -39,7 +39,7 @@
       case "html": return `<div class="field full">${f.html}</div>`;
       case "textarea": input = `<textarea id="${id}" name="${f.name}" rows="${f.rows || 3}"${req} placeholder="${esc(f.placeholder || "")}">${esc(v)}</textarea>`; break;
       case "select":
-        input = `<select id="${id}" name="${f.name}"${req}>${f.required ? "" : `<option value="">${esc(f.empty || "— Chưa chọn —")}</option>`}${(f.options || []).map(([ov, ol, dis]) =>
+        input = `<select id="${id}" name="${f.name}"${req}>${f.required && !f.empty ? "" : `<option value="">${esc(f.empty || "— Chưa chọn —")}</option>`}${(f.options || []).map(([ov, ol, dis]) =>
           `<option value="${esc(ov)}"${String(ov) === String(v) ? " selected" : ""}${dis ? " disabled" : ""}>${esc(ol)}</option>`).join("")}</select>`; break;
       case "multi": {
         const set = new Set(Array.isArray(v) ? v : []);
@@ -71,14 +71,15 @@
 
   /* ---------- Hộp thoại ---------- */
   let dlg;
-  function modal({ title, body, submitLabel = "Lưu", onSubmit, wide, danger, extra = "" }) {
+  function modal({ title, body, submitLabel = "Lưu", onSubmit, wide, danger, extra = "", sticky }) {
     if (!dlg) {
       dlg = document.createElement("dialog");
       dlg.className = "modal";
       document.body.appendChild(dlg);
-      dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener("click", e => { if (e.target === dlg && !dlg.dataset.sticky) dlg.close(); });
     }
     dlg.classList.toggle("wide", !!wide);
+    dlg.dataset.sticky = sticky ? "1" : "";  // biểu mẫu dài / có tệp: bấm ra ngoài không đóng, tránh mất dữ liệu đã nhập
     dlg.innerHTML = `<form method="dialog" class="modal-form" novalidate>
       <header class="modal-head"><h2>${esc(title)}</h2><button type="button" class="icon-btn" data-close aria-label="Đóng">✕</button></header>
       <div class="modal-body">${body}</div>

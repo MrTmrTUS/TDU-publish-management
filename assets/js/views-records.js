@@ -79,6 +79,7 @@
     if (!r || !App.canSee(r)) { el.innerHTML = `<div class="card empty">Không tìm thấy hồ sơ hoặc bạn không có quyền xem. <a href="#/ho-so">Về danh sách</a></div>`; return; }
     const fl = App.flags(r), edit = App.canEditRecord(r), team = App.isTeam(r), files = App.canSeeFiles(r);
     const sups = App.all("supports").filter(s => s.recordId === r.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const decls = App.visibleDecls().filter(x => x.recordId === r.id);
     const curPhase = phaseOf(r.status), mainPhases = PHASES.filter(p => p[0] !== "tam_dung");
     const curIdx = mainPhases.findIndex(p => p[0] === curPhase);
     const d = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
@@ -88,6 +89,7 @@
         <div class="meta">${statusChip(r.status)} <span>${r.statusSince ? `từ ${T.fmt(r.statusSince)} (${T.days(r.statusSince, today)} ngày)` : ""}</span><span>${esc(r.unit || "")}${r.group ? " · " + esc(r.group) : ""}</span></div>
         ${fl.length ? `<div style="margin-top:8px">${flagTags(fl)}</div>` : ""}</div>
         <div class="actions">${edit ? `<button class="btn primary" id="upd">Cập nhật tiến độ</button>` : ""}${team ? `<button class="btn" id="req">+ Yêu cầu hỗ trợ</button><button class="btn" id="ev">+ Minh chứng</button>` : ""}
+          ${team && ["chap_nhan", "xuat_ban"].includes(r.status) ? `<button class="btn" id="decl">+ Kê khai bài báo</button>` : ""}
           ${(r.ownerId === App.me().id || App.isCoord()) ? `<button class="btn" id="edit">Sửa thông tin</button>` : ""}</div></div>
       <ol class="stepper">${mainPhases.map(([pk, pl], i) => `<li class="${curPhase === "tam_dung" ? "" : i < curIdx ? "done" : i === curIdx ? "cur" : ""}"${i === curIdx ? ' aria-current="step"' : ""}>${esc(pl)}${i === curIdx ? `<br><b>${esc(statusLabel(r.status))}</b>` : ""}</li>`).join("")}
         ${curPhase === "tam_dung" ? `<li class="cur" aria-current="step">Tạm dừng</li>` : ""}</ol>
@@ -99,7 +101,8 @@
           ${d("Tên rút gọn", orNA(r.shortTitle))}${d("Thành viên", (r.memberIds || []).map(userLink).join(", ") || NA)}
           ${d("Tạp chí mục tiêu / Q", journalText(r))}${d("DOI / link xuất bản", r.doi ? (safeUrl(r.doi) ? link(r.doi) : esc(r.doi)) : NA)}
           ${d("Rủi ro", r.risk ? tag("crit", r.risk, "!") : NA)}${d("Thư mục tài liệu", files ? link(r.docsUrl, "Mở thư mục") : '<span class="na">Chỉ nhóm tác giả và người hỗ trợ được giao</span>')}
-          ${d("Ghi chú", orNA(r.note))}${d("Tạo / cập nhật", `${T.fmt(r.createdAt)} / ${T.fmt(r.updatedAt)}`)}</dl></section>
+          ${d("Ghi chú", orNA(r.note))}${d("Tạo / cập nhật", `${T.fmt(r.createdAt)} / ${T.fmt(r.updatedAt)}`)}
+          ${decls.length ? d("Kê khai bài báo", decls.map(x => `<a href="#/ke-khai/${esc(x.id)}">${esc(x.id)}</a> ${tag((window.Domain.DS[x.status] || ["", "", "muted"])[2], (window.Domain.DS[x.status] || ["", x.status])[1])}`).join("<br>")) : ""}</dl></section>
         <section class="card"><h2>Minh chứng <span class="muted">(${(r.evidence || []).length})</span></h2>
           ${!files ? `<p class="na">Chỉ nhóm tác giả và người hỗ trợ được giao xem được minh chứng.</p>` : (r.evidence || []).length ? `<ul class="plain">${[...r.evidence].reverse().map(e => `<li><div>${link(e.url, e.label)}</div><small class="muted">${T.fmt(e.date)} · ${esc(App.userName(e.by))}</small></li>`).join("")}</ul>`
             : `<p class="empty">Chưa có minh chứng. Lưu tệp ở Drive/OneDrive của trường rồi dán đường dẫn.</p>`}</section>
@@ -116,6 +119,8 @@
     on("#edit", () => forms.record(r.id));
     on("#req", () => forms.support(null, r.id));
     on("#ev", () => forms.evidence(r.id));
+    on("#decl", () => forms.declaration(null, { recordId: r.id, title: r.title, journal: r.journal, selfQ: ["Q1", "Q2", "Q3", "Q4"].includes(r.quartile) ? r.quartile : "",
+      doi: /^10\./.test(r.doi || "") ? r.doi : "", indexes: r.quartile === "trong_nuoc" ? ["hdgsnn"] : [] }));
   };
 
   /* ================= Biểu mẫu ================= */
@@ -124,7 +129,7 @@
   forms.record = function (id) {
     const r = id ? App.find("records", id) : null, me = App.me();
     const fields = [
-      { name: "id", label: "Mã hồ sơ", required: true, readonly: !!r, help: r ? "" : "Mã tự sinh; có thể đổi theo mã đề tài" },
+      { name: "id", label: "Mã hồ sơ", readonly: !!r, placeholder: "Để trống để hệ thống tự cấp mã", help: r ? "" : "Để trống để tự cấp mã HS-…, hoặc nhập mã đề tài" },
       { name: "unit", label: "Khoa", type: "select", options: App.settings().units.map(u => [u, u]), required: true },
       { name: "title", label: "Tên nghiên cứu / bản thảo", required: true, full: true },
       { name: "shortTitle", label: "Tên rút gọn" }, { name: "group", label: "Nhóm nghiên cứu" },
@@ -136,9 +141,9 @@
       { name: "docsUrl", label: "Thư mục tài liệu (link Drive / OneDrive của trường)", type: "url" },
       { name: "note", label: "Ghi chú", type: "textarea", rows: 2 }
     ];
-    const nextId = () => { const nums = App.all("records").map(x => parseInt(String(x.id).replace(/^HS-/, ""), 10)).filter(n => !isNaN(n)); return "HS-" + String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, "0"); };
-    modal({ title: r ? "Sửa hồ sơ " + r.id : "Hồ sơ mới", wide: true, body: formHtml(fields, r || { id: nextId(), status: "y_tuong", unit: me.unit, ownerId: me.id }), onSubmit: async f => {
+    modal({ title: r ? "Sửa hồ sơ " + r.id : "Hồ sơ mới", wide: true, body: formHtml(fields, r || { status: "y_tuong", unit: me.unit, ownerId: me.id }), onSubmit: async f => {
       const v = readForm(f, fields);
+      if (!r && !v.id) v.id = await App.nextCode("HS-", "records");
       if (!r && App.find("records", v.id)) throw new Error(`Mã ${v.id} đã tồn tại.`);
       v.memberIds = (v.memberIds || []).filter(x => x !== v.ownerId);
       const next = await App.saveRecord(Object.assign({ createdAt: App.state.today, createdBy: me.id, evidence: [], risk: "", doi: "" }, r || {}, v), r ? "Sửa thông tin hồ sơ" : "");

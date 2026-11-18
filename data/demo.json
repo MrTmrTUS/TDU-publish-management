@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": 3,
+  "version": 4,
   "demo": true,
   "note": "Dữ liệu demo giả định."
  },
@@ -15,6 +15,15 @@
   "soonDays": 7,
   "triageWorkdays": 5,
   "resubmitDays": 30,
+  "rewardRates": {
+   "Q1": 30000000,
+   "Q2": 20000000,
+   "Q3": 12000000,
+   "Q4": 8000000,
+   "khong": 5000000,
+   "trong_nuoc": 2000000,
+   "coAuthorPct": 50
+  },
   "holidays": [
    "2026-01-01",
    "2026-02-16",
@@ -101,7 +110,7 @@
     "quan_tri"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z",
+   "createdAt": "2026-07-21T09:00:00.000Z",
    "demo": true,
    "demoLabel": "Quản trị viên (Phòng KHCN)"
   },
@@ -124,7 +133,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z",
+   "createdAt": "2026-07-21T09:00:00.000Z",
    "demo": true,
    "demoLabel": "Điều phối viên"
   },
@@ -146,7 +155,7 @@
     "lanh_dao"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z",
+   "createdAt": "2026-07-21T09:00:00.000Z",
    "demo": true,
    "demoLabel": "Lãnh đạo (Phó Hiệu trưởng)"
   },
@@ -168,7 +177,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z",
+   "createdAt": "2026-07-21T09:00:00.000Z",
    "demo": true,
    "demoLabel": "Giảng viên – chủ nhiệm đề tài"
   },
@@ -190,7 +199,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z",
+   "createdAt": "2026-07-21T09:00:00.000Z",
    "demo": true,
    "demoLabel": "Người hỗ trợ (thống kê)"
   },
@@ -212,7 +221,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z"
+   "createdAt": "2026-07-21T09:00:00.000Z"
   },
   {
    "id": "u-hong",
@@ -232,7 +241,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z"
+   "createdAt": "2026-07-21T09:00:00.000Z"
   },
   {
    "id": "u-bao",
@@ -252,7 +261,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z"
+   "createdAt": "2026-07-21T09:00:00.000Z"
   },
   {
    "id": "u-lananh",
@@ -272,7 +281,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z"
+   "createdAt": "2026-07-21T09:00:00.000Z"
   },
   {
    "id": "u-khoa",
@@ -292,7 +301,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z"
+   "createdAt": "2026-07-21T09:00:00.000Z"
   },
   {
    "id": "u-men",
@@ -312,7 +321,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z"
+   "createdAt": "2026-07-21T09:00:00.000Z"
   },
   {
    "id": "u-bich",
@@ -332,7 +341,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z"
+   "createdAt": "2026-07-21T09:00:00.000Z"
   },
   {
    "id": "u-phuong",
@@ -352,7 +361,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z"
+   "createdAt": "2026-07-21T09:00:00.000Z"
   },
   {
    "id": "u-vinh",
@@ -372,7 +381,7 @@
     "giang_vien"
    ],
    "status": "active",
-   "createdAt": "2026-06-30T09:00:00.000Z"
+   "createdAt": "2026-07-21T09:00:00.000Z"
   },
   {
    "id": "u-moi",
@@ -392,7 +401,7 @@
     "giang_vien"
    ],
    "status": "pending",
-   "createdAt": "2026-10-27T09:00:00.000Z"
+   "createdAt": "2026-11-17T09:00:00.000Z"
   }
  ],
  "passwords": {
@@ -424,8 +433,8 @@
    "capacity": 3,
    "conditions": "Có đề cương và bộ dữ liệu đã làm sạch",
    "status": "da_duyet",
-   "registeredAt": "2026-07-30",
-   "approvedAt": "2026-08-01"
+   "registeredAt": "2026-08-20",
+   "approvedAt": "2026-08-22"
   },
   {
    "readers": [],
@@ -441,8 +450,8 @@
    "capacity": 2,
    "conditions": "Đăng ký trước 3 ngày",
    "status": "da_duyet",
-   "registeredAt": "2026-07-30",
-   "approvedAt": "2026-08-01"
+   "registeredAt": "2026-08-20",
+   "approvedAt": "2026-08-22"
   },
   {
    "readers": [],
@@ -455,8 +464,8 @@
    "capacity": 3,
    "conditions": "Bản thảo đã qua phản biện nội bộ",
    "status": "da_duyet",
-   "registeredAt": "2026-08-09",
-   "approvedAt": "2026-08-10"
+   "registeredAt": "2026-08-30",
+   "approvedAt": "2026-08-31"
   },
   {
    "readers": [],
@@ -470,8 +479,8 @@
    "capacity": 1,
    "conditions": "",
    "status": "da_duyet",
-   "registeredAt": "2026-08-19",
-   "approvedAt": "2026-08-20"
+   "registeredAt": "2026-09-09",
+   "approvedAt": "2026-09-10"
   },
   {
    "readers": [],
@@ -484,7 +493,7 @@
    "capacity": 2,
    "conditions": "",
    "status": "cho_duyet",
-   "registeredAt": "2026-10-26"
+   "registeredAt": "2026-11-16"
   }
  ],
  "records": [
@@ -499,14 +508,14 @@
     "u-duc"
    ],
    "status": "phan_tich",
-   "statusSince": "2026-09-23",
-   "createdAt": "2026-08-24",
+   "statusSince": "2026-10-14",
+   "createdAt": "2026-09-14",
    "createdBy": "u-ha",
-   "updatedAt": "2026-10-25",
+   "updatedAt": "2026-11-15",
    "journal": "",
    "quartile": "",
    "nextAction": "Hoàn thiện kế hoạch phân tích cùng chuyên gia thống kê",
-   "due": "2026-11-04",
+   "due": "2026-11-25",
    "risk": "",
    "doi": "",
    "docsUrl": "https://drive.google.com/drive/folders/demo-hs-001",
@@ -514,19 +523,19 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-08-24T09:00:00.000Z",
+     "at": "2026-09-14T09:00:00.000Z",
      "by": "u-ha",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-09-23T09:00:00.000Z",
+     "at": "2026-10-14T09:00:00.000Z",
      "by": "u-ha",
      "text": "Trạng thái: … → Phân tích",
      "note": ""
     },
     {
-     "at": "2026-10-25T09:00:00.000Z",
+     "at": "2026-11-15T09:00:00.000Z",
      "by": "u-ha",
      "text": "Việc tiếp theo: Hoàn thiện kế hoạch phân tích cùng chuyên gia thống kê",
      "note": ""
@@ -548,14 +557,14 @@
    "ownerId": "u-hong",
    "memberIds": [],
    "status": "sua_bai",
-   "statusSince": "2026-09-03",
-   "createdAt": "2026-08-04",
+   "statusSince": "2026-09-24",
+   "createdAt": "2026-08-25",
    "createdBy": "u-hong",
-   "updatedAt": "2026-10-22",
+   "updatedAt": "2026-11-12",
    "journal": "BMC Medical Education",
    "quartile": "Q1",
    "nextAction": "Hoàn thiện bảng trả lời phản biện",
-   "due": "2026-11-03",
+   "due": "2026-11-24",
    "risk": "",
    "doi": "",
    "docsUrl": "https://drive.google.com/drive/folders/demo-hs-002",
@@ -563,19 +572,19 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-08-04T09:00:00.000Z",
+     "at": "2026-08-25T09:00:00.000Z",
      "by": "u-hong",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-09-03T09:00:00.000Z",
+     "at": "2026-09-24T09:00:00.000Z",
      "by": "u-hong",
      "text": "Trạng thái: … → Sửa bài",
      "note": ""
     },
     {
-     "at": "2026-10-22T09:00:00.000Z",
+     "at": "2026-11-12T09:00:00.000Z",
      "by": "u-hong",
      "text": "Việc tiếp theo: Hoàn thiện bảng trả lời phản biện",
      "note": ""
@@ -597,10 +606,10 @@
     "u-men"
    ],
    "status": "dang_phan_bien",
-   "statusSince": "2026-09-15",
-   "createdAt": "2026-08-16",
+   "statusSince": "2026-10-06",
+   "createdAt": "2026-09-06",
    "createdBy": "u-lananh",
-   "updatedAt": "2026-09-15",
+   "updatedAt": "2026-10-06",
    "journal": "Cogent Business & Management",
    "quartile": "Q2",
    "nextAction": "Theo dõi quyết định của tạp chí",
@@ -613,19 +622,19 @@
     {
      "label": "Biên nhận nộp bài",
      "url": "https://drive.google.com/file/d/demo-hs-003",
-     "date": "2026-09-15",
+     "date": "2026-10-06",
      "by": "u-lananh"
     }
    ],
    "history": [
     {
-     "at": "2026-08-16T09:00:00.000Z",
+     "at": "2026-09-06T09:00:00.000Z",
      "by": "u-lananh",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-09-15T09:00:00.000Z",
+     "at": "2026-10-06T09:00:00.000Z",
      "by": "u-lananh",
      "text": "Trạng thái: … → Đang phản biện",
      "note": ""
@@ -646,14 +655,14 @@
    "ownerId": "u-khoa",
    "memberIds": [],
    "status": "de_cuong",
-   "statusSince": "2026-10-05",
-   "createdAt": "2026-09-05",
+   "statusSince": "2026-10-26",
+   "createdAt": "2026-09-26",
    "createdBy": "u-khoa",
-   "updatedAt": "2026-10-19",
+   "updatedAt": "2026-11-09",
    "journal": "",
    "quartile": "",
    "nextAction": "Tìm cố vấn phương pháp",
-   "due": "2026-11-01",
+   "due": "2026-11-22",
    "risk": "",
    "doi": "",
    "docsUrl": "https://drive.google.com/drive/folders/demo-hs-004",
@@ -661,19 +670,19 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-09-05T09:00:00.000Z",
+     "at": "2026-09-26T09:00:00.000Z",
      "by": "u-khoa",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-10-05T09:00:00.000Z",
+     "at": "2026-10-26T09:00:00.000Z",
      "by": "u-khoa",
      "text": "Trạng thái: … → Đề cương",
      "note": ""
     },
     {
-     "at": "2026-10-19T09:00:00.000Z",
+     "at": "2026-11-09T09:00:00.000Z",
      "by": "u-khoa",
      "text": "Việc tiếp theo: Tìm cố vấn phương pháp",
      "note": ""
@@ -694,14 +703,14 @@
     "u-duc"
    ],
    "status": "tam_dung",
-   "statusSince": "2026-10-02",
-   "createdAt": "2026-09-02",
+   "statusSince": "2026-10-23",
+   "createdAt": "2026-09-23",
    "createdBy": "u-ha",
-   "updatedAt": "2026-10-02",
+   "updatedAt": "2026-10-23",
    "journal": "",
    "quartile": "",
    "nextAction": "Rà soát điều kiện tiếp tục khi bệnh viện cấp lại quyền truy cập",
-   "due": "2026-11-11",
+   "due": "2026-12-02",
    "risk": "",
    "doi": "",
    "docsUrl": "https://drive.google.com/drive/folders/demo-hs-005",
@@ -709,13 +718,13 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-09-02T09:00:00.000Z",
+     "at": "2026-09-23T09:00:00.000Z",
      "by": "u-ha",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-10-02T09:00:00.000Z",
+     "at": "2026-10-23T09:00:00.000Z",
      "by": "u-ha",
      "text": "Trạng thái: … → Tạm dừng",
      "note": ""
@@ -737,14 +746,14 @@
     "u-khoa"
    ],
    "status": "phan_bien_nb",
-   "statusSince": "2026-09-22",
-   "createdAt": "2026-08-23",
+   "statusSince": "2026-10-13",
+   "createdAt": "2026-09-13",
    "createdBy": "u-men",
-   "updatedAt": "2026-10-18",
+   "updatedAt": "2026-11-08",
    "journal": "Sustainability",
    "quartile": "Q2",
    "nextAction": "Nhận góp ý phản biện nội bộ",
-   "due": "2026-10-26",
+   "due": "2026-11-16",
    "risk": "",
    "doi": "",
    "docsUrl": "https://drive.google.com/drive/folders/demo-hs-006",
@@ -752,19 +761,19 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-08-23T09:00:00.000Z",
+     "at": "2026-09-13T09:00:00.000Z",
      "by": "u-men",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-09-22T09:00:00.000Z",
+     "at": "2026-10-13T09:00:00.000Z",
      "by": "u-men",
      "text": "Trạng thái: … → Phản biện nội bộ",
      "note": ""
     },
     {
-     "at": "2026-10-18T09:00:00.000Z",
+     "at": "2026-11-08T09:00:00.000Z",
      "by": "u-men",
      "text": "Việc tiếp theo: Nhận góp ý phản biện nội bộ",
      "note": ""
@@ -787,14 +796,14 @@
     "u-ha"
    ],
    "status": "du_lieu",
-   "statusSince": "2026-09-17",
-   "createdAt": "2026-08-18",
+   "statusSince": "2026-10-08",
+   "createdAt": "2026-09-08",
    "createdBy": "u-duc",
-   "updatedAt": "2026-10-26",
+   "updatedAt": "2026-11-16",
    "journal": "",
    "quartile": "",
    "nextAction": "Hoàn thành nhập liệu 200 hồ sơ bệnh án",
-   "due": "2026-11-17",
+   "due": "2026-12-08",
    "risk": "Chưa rõ quyền sử dụng dữ liệu bệnh viện đối tác",
    "doi": "",
    "docsUrl": "https://drive.google.com/drive/folders/demo-hs-007",
@@ -802,19 +811,19 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-08-18T09:00:00.000Z",
+     "at": "2026-09-08T09:00:00.000Z",
      "by": "u-duc",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-09-17T09:00:00.000Z",
+     "at": "2026-10-08T09:00:00.000Z",
      "by": "u-duc",
      "text": "Trạng thái: … → Thu thập dữ liệu",
      "note": ""
     },
     {
-     "at": "2026-10-26T09:00:00.000Z",
+     "at": "2026-11-16T09:00:00.000Z",
      "by": "u-duc",
      "text": "Việc tiếp theo: Hoàn thành nhập liệu 200 hồ sơ bệnh án",
      "note": ""
@@ -835,14 +844,14 @@
    "ownerId": "u-lananh",
    "memberIds": [],
    "status": "y_tuong",
-   "statusSince": "2026-07-15",
-   "createdAt": "2026-06-15",
+   "statusSince": "2026-08-05",
+   "createdAt": "2026-07-06",
    "createdBy": "u-lananh",
-   "updatedAt": "2026-08-30",
+   "updatedAt": "2026-09-20",
    "journal": "",
    "quartile": "",
    "nextAction": "Hoàn thiện câu hỏi nghiên cứu",
-   "due": "2026-09-15",
+   "due": "2026-10-06",
    "risk": "",
    "doi": "",
    "docsUrl": "https://drive.google.com/drive/folders/demo-hs-008",
@@ -850,19 +859,19 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-06-15T09:00:00.000Z",
+     "at": "2026-07-06T09:00:00.000Z",
      "by": "u-lananh",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-07-15T09:00:00.000Z",
+     "at": "2026-08-05T09:00:00.000Z",
      "by": "u-lananh",
      "text": "Trạng thái: … → Ý tưởng",
      "note": ""
     },
     {
-     "at": "2026-08-30T09:00:00.000Z",
+     "at": "2026-09-20T09:00:00.000Z",
      "by": "u-lananh",
      "text": "Việc tiếp theo: Hoàn thiện câu hỏi nghiên cứu",
      "note": ""
@@ -883,10 +892,10 @@
     "u-hong"
    ],
    "status": "xuat_ban",
-   "statusSince": "2026-09-15",
-   "createdAt": "2026-08-16",
+   "statusSince": "2026-10-06",
+   "createdAt": "2026-09-06",
    "createdBy": "u-ha",
-   "updatedAt": "2026-09-15",
+   "updatedAt": "2026-10-06",
    "journal": "Heliyon",
    "quartile": "Q1",
    "nextAction": "",
@@ -899,19 +908,19 @@
     {
      "label": "Trang xuất bản chính thức",
      "url": "https://drive.google.com/file/d/demo-hs-009",
-     "date": "2026-09-15",
+     "date": "2026-10-06",
      "by": "u-ha"
     }
    ],
    "history": [
     {
-     "at": "2026-08-16T09:00:00.000Z",
+     "at": "2026-09-06T09:00:00.000Z",
      "by": "u-ha",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-09-15T09:00:00.000Z",
+     "at": "2026-10-06T09:00:00.000Z",
      "by": "u-ha",
      "text": "Trạng thái: … → Xuất bản",
      "note": ""
@@ -933,10 +942,10 @@
     "u-men"
    ],
    "status": "bi_tu_choi",
-   "statusSince": "2026-10-16",
-   "createdAt": "2026-09-16",
+   "statusSince": "2026-11-06",
+   "createdAt": "2026-10-07",
    "createdBy": "u-khoa",
-   "updatedAt": "2026-10-16",
+   "updatedAt": "2026-11-06",
    "journal": "Sustainability",
    "quartile": "Q2",
    "nextAction": "",
@@ -948,13 +957,13 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-09-16T09:00:00.000Z",
+     "at": "2026-10-07T09:00:00.000Z",
      "by": "u-khoa",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-10-16T09:00:00.000Z",
+     "at": "2026-11-06T09:00:00.000Z",
      "by": "u-khoa",
      "text": "Trạng thái: … → Bị từ chối – chờ nộp lại",
      "note": ""
@@ -974,10 +983,10 @@
    "ownerId": "u-duc",
    "memberIds": [],
    "status": "viet_bai",
-   "statusSince": "2026-03-10",
-   "createdAt": "2026-02-08",
+   "statusSince": "2026-03-31",
+   "createdAt": "2026-03-01",
    "createdBy": "u-duc",
-   "updatedAt": "2026-04-02",
+   "updatedAt": "2026-04-23",
    "journal": "",
    "quartile": "",
    "nextAction": "Đăng ký chương trình cứu bản thảo",
@@ -989,19 +998,19 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-02-08T09:00:00.000Z",
+     "at": "2026-03-01T09:00:00.000Z",
      "by": "u-duc",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-03-10T09:00:00.000Z",
+     "at": "2026-03-31T09:00:00.000Z",
      "by": "u-duc",
      "text": "Trạng thái: … → Viết bài",
      "note": ""
     },
     {
-     "at": "2026-04-02T09:00:00.000Z",
+     "at": "2026-04-23T09:00:00.000Z",
      "by": "u-duc",
      "text": "Việc tiếp theo: Đăng ký chương trình cứu bản thảo",
      "note": ""
@@ -1020,14 +1029,14 @@
    "ownerId": "u-lananh",
    "memberIds": [],
    "status": "chap_nhan",
-   "statusSince": "2026-10-10",
-   "createdAt": "2026-09-10",
+   "statusSince": "2026-10-31",
+   "createdAt": "2026-10-01",
    "createdBy": "u-lananh",
-   "updatedAt": "2026-10-10",
+   "updatedAt": "2026-10-31",
    "journal": "Cogent Business & Management",
    "quartile": "Q2",
    "nextAction": "Kiểm tra bản in thử",
-   "due": "2026-11-16",
+   "due": "2026-12-07",
    "risk": "",
    "doi": "",
    "docsUrl": "https://drive.google.com/drive/folders/demo-hs-012",
@@ -1036,19 +1045,19 @@
     {
      "label": "Thư chấp nhận",
      "url": "https://drive.google.com/file/d/demo-hs-012",
-     "date": "2026-10-10",
+     "date": "2026-10-31",
      "by": "u-lananh"
     }
    ],
    "history": [
     {
-     "at": "2026-09-10T09:00:00.000Z",
+     "at": "2026-10-01T09:00:00.000Z",
      "by": "u-lananh",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-10-10T09:00:00.000Z",
+     "at": "2026-10-31T09:00:00.000Z",
      "by": "u-lananh",
      "text": "Trạng thái: … → Chấp nhận",
      "note": ""
@@ -1068,14 +1077,14 @@
    "ownerId": "u-hong",
    "memberIds": [],
    "status": "viet_bai",
-   "statusSince": "2026-08-10",
-   "createdAt": "2026-07-11",
+   "statusSince": "2026-08-31",
+   "createdAt": "2026-08-01",
    "createdBy": "u-hong",
-   "updatedAt": "2026-10-12",
+   "updatedAt": "2026-11-02",
    "journal": "",
    "quartile": "",
    "nextAction": "Viết phần kết quả",
-   "due": "2026-12-01",
+   "due": "2026-12-22",
    "risk": "",
    "doi": "",
    "docsUrl": "https://drive.google.com/drive/folders/demo-hs-013",
@@ -1083,19 +1092,19 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-07-11T09:00:00.000Z",
+     "at": "2026-08-01T09:00:00.000Z",
      "by": "u-hong",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-08-10T09:00:00.000Z",
+     "at": "2026-08-31T09:00:00.000Z",
      "by": "u-hong",
      "text": "Trạng thái: … → Viết bài",
      "note": ""
     },
     {
-     "at": "2026-10-12T09:00:00.000Z",
+     "at": "2026-11-02T09:00:00.000Z",
      "by": "u-hong",
      "text": "Việc tiếp theo: Viết phần kết quả",
      "note": ""
@@ -1114,14 +1123,14 @@
    "ownerId": "u-men",
    "memberIds": [],
    "status": "san_sang",
-   "statusSince": "2026-10-22",
-   "createdAt": "2026-09-22",
+   "statusSince": "2026-11-12",
+   "createdAt": "2026-10-13",
    "createdBy": "u-men",
-   "updatedAt": "2026-10-22",
+   "updatedAt": "2026-11-12",
    "journal": "Tạp chí Kinh tế và Dự báo",
    "quartile": "trong_nuoc",
    "nextAction": "Định dạng và nộp bài",
-   "due": "2026-11-02",
+   "due": "2026-11-23",
    "risk": "",
    "doi": "",
    "docsUrl": "https://drive.google.com/drive/folders/demo-hs-014",
@@ -1129,13 +1138,13 @@
    "evidence": [],
    "history": [
     {
-     "at": "2026-09-22T09:00:00.000Z",
+     "at": "2026-10-13T09:00:00.000Z",
      "by": "u-men",
      "text": "Tạo hồ sơ",
      "note": ""
     },
     {
-     "at": "2026-10-22T09:00:00.000Z",
+     "at": "2026-11-12T09:00:00.000Z",
      "by": "u-men",
      "text": "Trạng thái: … → Sẵn sàng nộp",
      "note": ""
@@ -1158,10 +1167,10 @@
    "coordinatorId": "u-dp",
    "status": "dang_xu_ly",
    "cardId": "th-2026-thong_ke-u-ha",
-   "createdAt": "2026-10-16T09:00:00.000Z",
-   "assignedAt": "2026-10-19T10:00:00.000Z",
-   "acceptedAt": "2026-10-20T14:00:00.000Z",
-   "due": "2026-11-06",
+   "createdAt": "2026-11-06T09:00:00.000Z",
+   "assignedAt": "2026-11-09T10:00:00.000Z",
+   "acceptedAt": "2026-11-10T14:00:00.000Z",
+   "due": "2026-11-27",
    "deliveredAt": "",
    "confirmedAt": "",
    "result": "",
@@ -1169,17 +1178,17 @@
    "cancelReason": "",
    "history": [
     {
-     "at": "2026-10-16T09:00:00.000Z",
+     "at": "2026-11-06T09:00:00.000Z",
      "by": "u-ha",
      "text": "Gửi yêu cầu, đề xuất người hỗ trợ, dùng 1 lượt thẻ"
     },
     {
-     "at": "2026-10-19T10:00:00.000Z",
+     "at": "2026-11-09T10:00:00.000Z",
      "by": "u-dp",
      "text": "Phân công người hỗ trợ"
     },
     {
-     "at": "2026-10-20T14:00:00.000Z",
+     "at": "2026-11-10T14:00:00.000Z",
      "by": "u-son",
      "text": "Nhận việc"
     }
@@ -1201,10 +1210,10 @@
    "coordinatorId": "u-dp",
    "status": "dang_xu_ly",
    "cardId": "",
-   "createdAt": "2026-10-08T09:00:00.000Z",
-   "assignedAt": "2026-10-10T10:00:00.000Z",
-   "acceptedAt": "2026-10-10T14:00:00.000Z",
-   "due": "2026-10-31",
+   "createdAt": "2026-10-29T09:00:00.000Z",
+   "assignedAt": "2026-10-31T10:00:00.000Z",
+   "acceptedAt": "2026-10-31T14:00:00.000Z",
+   "due": "2026-11-21",
    "deliveredAt": "",
    "confirmedAt": "",
    "result": "",
@@ -1212,17 +1221,17 @@
    "cancelReason": "",
    "history": [
     {
-     "at": "2026-10-08T09:00:00.000Z",
+     "at": "2026-10-29T09:00:00.000Z",
      "by": "u-hong",
      "text": "Gửi yêu cầu, đề xuất người hỗ trợ"
     },
     {
-     "at": "2026-10-10T10:00:00.000Z",
+     "at": "2026-10-31T10:00:00.000Z",
      "by": "u-dp",
      "text": "Phân công người hỗ trợ"
     },
     {
-     "at": "2026-10-10T14:00:00.000Z",
+     "at": "2026-10-31T14:00:00.000Z",
      "by": "u-bao",
      "text": "Nhận việc"
     }
@@ -1243,7 +1252,7 @@
    "coordinatorId": "",
    "status": "cho_duyet",
    "cardId": "",
-   "createdAt": "2026-10-19T09:00:00.000Z",
+   "createdAt": "2026-11-09T09:00:00.000Z",
    "assignedAt": "",
    "acceptedAt": "",
    "due": "",
@@ -1254,7 +1263,7 @@
    "cancelReason": "",
    "history": [
     {
-     "at": "2026-10-19T09:00:00.000Z",
+     "at": "2026-11-09T09:00:00.000Z",
      "by": "u-khoa",
      "text": "Gửi yêu cầu, đề xuất người hỗ trợ"
     }
@@ -1274,10 +1283,10 @@
    "coordinatorId": "u-dp",
    "status": "dang_xu_ly",
    "cardId": "",
-   "createdAt": "2026-09-24T09:00:00.000Z",
-   "assignedAt": "2026-09-26T10:00:00.000Z",
-   "acceptedAt": "2026-09-27T14:00:00.000Z",
-   "due": "2026-10-26",
+   "createdAt": "2026-10-15T09:00:00.000Z",
+   "assignedAt": "2026-10-17T10:00:00.000Z",
+   "acceptedAt": "2026-10-18T14:00:00.000Z",
+   "due": "2026-11-16",
    "deliveredAt": "",
    "confirmedAt": "",
    "result": "",
@@ -1285,17 +1294,17 @@
    "cancelReason": "",
    "history": [
     {
-     "at": "2026-09-24T09:00:00.000Z",
+     "at": "2026-10-15T09:00:00.000Z",
      "by": "u-men",
      "text": "Gửi yêu cầu, đề xuất người hỗ trợ"
     },
     {
-     "at": "2026-09-26T10:00:00.000Z",
+     "at": "2026-10-17T10:00:00.000Z",
      "by": "u-dp",
      "text": "Phân công người hỗ trợ"
     },
     {
-     "at": "2026-09-27T14:00:00.000Z",
+     "at": "2026-10-18T14:00:00.000Z",
      "by": "u-bich",
      "text": "Nhận việc"
     }
@@ -1317,38 +1326,38 @@
    "coordinatorId": "u-dp",
    "status": "hoan_thanh",
    "cardId": "th-2026-tieng_anh-u-lananh",
-   "createdAt": "2026-08-04T09:00:00.000Z",
-   "assignedAt": "2026-08-05T10:00:00.000Z",
-   "acceptedAt": "2026-08-05T14:00:00.000Z",
-   "due": "2026-08-25",
-   "deliveredAt": "2026-08-21T15:00:00.000Z",
-   "confirmedAt": "2026-08-23T16:00:00.000Z",
+   "createdAt": "2026-08-25T09:00:00.000Z",
+   "assignedAt": "2026-08-26T10:00:00.000Z",
+   "acceptedAt": "2026-08-26T14:00:00.000Z",
+   "due": "2026-09-15",
+   "deliveredAt": "2026-09-11T15:00:00.000Z",
+   "confirmedAt": "2026-09-13T16:00:00.000Z",
    "result": "Bản thảo đã hiệu đính (track changes)",
    "resultUrl": "https://drive.google.com/file/d/demo-yc-005",
    "cancelReason": "",
    "history": [
     {
-     "at": "2026-08-04T09:00:00.000Z",
+     "at": "2026-08-25T09:00:00.000Z",
      "by": "u-lananh",
      "text": "Gửi yêu cầu, đề xuất người hỗ trợ, dùng 1 lượt thẻ"
     },
     {
-     "at": "2026-08-05T10:00:00.000Z",
+     "at": "2026-08-26T10:00:00.000Z",
      "by": "u-dp",
      "text": "Phân công người hỗ trợ"
     },
     {
-     "at": "2026-08-05T14:00:00.000Z",
+     "at": "2026-08-26T14:00:00.000Z",
      "by": "u-phuong",
      "text": "Nhận việc"
     },
     {
-     "at": "2026-08-21T15:00:00.000Z",
+     "at": "2026-09-11T15:00:00.000Z",
      "by": "u-phuong",
      "text": "Bàn giao: Bản thảo đã hiệu đính (track changes)"
     },
     {
-     "at": "2026-08-23T16:00:00.000Z",
+     "at": "2026-09-13T16:00:00.000Z",
      "by": "u-lananh",
      "text": "Xác nhận đạt"
     }
@@ -1369,38 +1378,38 @@
    "coordinatorId": "u-dp",
    "status": "hoan_thanh",
    "cardId": "",
-   "createdAt": "2026-08-18T09:00:00.000Z",
-   "assignedAt": "2026-08-21T10:00:00.000Z",
-   "acceptedAt": "2026-08-21T14:00:00.000Z",
-   "due": "2026-09-05",
-   "deliveredAt": "2026-09-09T15:00:00.000Z",
-   "confirmedAt": "2026-09-11T16:00:00.000Z",
+   "createdAt": "2026-09-08T09:00:00.000Z",
+   "assignedAt": "2026-09-11T10:00:00.000Z",
+   "acceptedAt": "2026-09-11T14:00:00.000Z",
+   "due": "2026-09-26",
+   "deliveredAt": "2026-09-30T15:00:00.000Z",
+   "confirmedAt": "2026-10-02T16:00:00.000Z",
    "result": "Phiếu lựa chọn 4 tạp chí, mục tiêu Cogent B&M",
    "resultUrl": "https://drive.google.com/file/d/demo-yc-006",
    "cancelReason": "",
    "history": [
     {
-     "at": "2026-08-18T09:00:00.000Z",
+     "at": "2026-09-08T09:00:00.000Z",
      "by": "u-lananh",
      "text": "Gửi yêu cầu"
     },
     {
-     "at": "2026-08-21T10:00:00.000Z",
+     "at": "2026-09-11T10:00:00.000Z",
      "by": "u-dp",
      "text": "Phân công người hỗ trợ"
     },
     {
-     "at": "2026-08-21T14:00:00.000Z",
+     "at": "2026-09-11T14:00:00.000Z",
      "by": "u-bich",
      "text": "Nhận việc"
     },
     {
-     "at": "2026-09-09T15:00:00.000Z",
+     "at": "2026-09-30T15:00:00.000Z",
      "by": "u-bich",
      "text": "Bàn giao: Phiếu lựa chọn 4 tạp chí, mục tiêu Cogent B&M"
     },
     {
-     "at": "2026-09-11T16:00:00.000Z",
+     "at": "2026-10-02T16:00:00.000Z",
      "by": "u-lananh",
      "text": "Xác nhận đạt"
     }
@@ -1422,7 +1431,7 @@
    "coordinatorId": "",
    "status": "cho_duyet",
    "cardId": "",
-   "createdAt": "2026-10-27T09:00:00.000Z",
+   "createdAt": "2026-11-17T09:00:00.000Z",
    "assignedAt": "",
    "acceptedAt": "",
    "due": "",
@@ -1433,7 +1442,7 @@
    "cancelReason": "",
    "history": [
     {
-     "at": "2026-10-27T09:00:00.000Z",
+     "at": "2026-11-17T09:00:00.000Z",
      "by": "u-khoa",
      "text": "Gửi yêu cầu"
     }
@@ -1454,33 +1463,33 @@
    "coordinatorId": "u-dp",
    "status": "cho_xac_nhan",
    "cardId": "th-2026-tieng_anh-u-ha",
-   "createdAt": "2026-10-12T09:00:00.000Z",
-   "assignedAt": "2026-10-13T10:00:00.000Z",
-   "acceptedAt": "2026-10-14T14:00:00.000Z",
-   "due": "2026-10-27",
-   "deliveredAt": "2026-10-26T15:00:00.000Z",
+   "createdAt": "2026-11-02T09:00:00.000Z",
+   "assignedAt": "2026-11-03T10:00:00.000Z",
+   "acceptedAt": "2026-11-04T14:00:00.000Z",
+   "due": "2026-11-17",
+   "deliveredAt": "2026-11-16T15:00:00.000Z",
    "confirmedAt": "",
    "result": "Bản hiệu đính phần giới thiệu và phương pháp",
    "resultUrl": "https://drive.google.com/file/d/demo-yc-008",
    "cancelReason": "",
    "history": [
     {
-     "at": "2026-10-12T09:00:00.000Z",
+     "at": "2026-11-02T09:00:00.000Z",
      "by": "u-ha",
      "text": "Gửi yêu cầu, đề xuất người hỗ trợ, dùng 1 lượt thẻ"
     },
     {
-     "at": "2026-10-13T10:00:00.000Z",
+     "at": "2026-11-03T10:00:00.000Z",
      "by": "u-dp",
      "text": "Phân công người hỗ trợ"
     },
     {
-     "at": "2026-10-14T14:00:00.000Z",
+     "at": "2026-11-04T14:00:00.000Z",
      "by": "u-phuong",
      "text": "Nhận việc"
     },
     {
-     "at": "2026-10-26T15:00:00.000Z",
+     "at": "2026-11-16T15:00:00.000Z",
      "by": "u-phuong",
      "text": "Bàn giao: Bản hiệu đính phần giới thiệu và phương pháp"
     }
@@ -1502,10 +1511,10 @@
    "coordinatorId": "u-dp",
    "status": "cho_nhan",
    "cardId": "th-2026-thong_ke-u-duc",
-   "createdAt": "2026-10-25T09:00:00.000Z",
-   "assignedAt": "2026-10-27T10:00:00.000Z",
+   "createdAt": "2026-11-15T09:00:00.000Z",
+   "assignedAt": "2026-11-17T10:00:00.000Z",
    "acceptedAt": "",
-   "due": "2026-11-09",
+   "due": "2026-11-30",
    "deliveredAt": "",
    "confirmedAt": "",
    "result": "",
@@ -1513,12 +1522,12 @@
    "cancelReason": "",
    "history": [
     {
-     "at": "2026-10-25T09:00:00.000Z",
+     "at": "2026-11-15T09:00:00.000Z",
      "by": "u-duc",
      "text": "Gửi yêu cầu, đề xuất người hỗ trợ, dùng 1 lượt thẻ"
     },
     {
-     "at": "2026-10-27T10:00:00.000Z",
+     "at": "2026-11-17T10:00:00.000Z",
      "by": "u-dp",
      "text": "Phân công người hỗ trợ"
     }
@@ -1540,7 +1549,7 @@
    "coordinatorId": "",
    "status": "huy",
    "cardId": "",
-   "createdAt": "2026-10-03T09:00:00.000Z",
+   "createdAt": "2026-10-24T09:00:00.000Z",
    "assignedAt": "",
    "acceptedAt": "",
    "due": "",
@@ -1551,12 +1560,12 @@
    "cancelReason": "Bệnh viện đã tự gia hạn, không cần hỗ trợ",
    "history": [
     {
-     "at": "2026-10-03T09:00:00.000Z",
+     "at": "2026-10-24T09:00:00.000Z",
      "by": "u-ha",
      "text": "Gửi yêu cầu"
     },
     {
-     "at": "2026-10-05T09:00:00.000Z",
+     "at": "2026-10-26T09:00:00.000Z",
      "by": "u-ha",
      "text": "Hủy: bệnh viện đã tự gia hạn, không cần hỗ trợ"
     }
@@ -1574,7 +1583,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-dp"
@@ -1586,7 +1595,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-dp"
@@ -1598,7 +1607,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-ha"
@@ -1610,7 +1619,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-ha"
@@ -1622,7 +1631,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-son"
@@ -1634,7 +1643,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-son"
@@ -1646,7 +1655,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-duc"
@@ -1658,7 +1667,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-duc"
@@ -1670,7 +1679,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-hong"
@@ -1682,7 +1691,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-hong"
@@ -1694,7 +1703,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-bao"
@@ -1706,7 +1715,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-bao"
@@ -1718,7 +1727,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-lananh"
@@ -1730,7 +1739,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-lananh"
@@ -1742,7 +1751,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-khoa"
@@ -1754,7 +1763,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-khoa"
@@ -1766,7 +1775,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-men"
@@ -1778,7 +1787,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-men"
@@ -1790,7 +1799,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-bich"
@@ -1802,7 +1811,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-bich"
@@ -1814,7 +1823,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-phuong"
@@ -1826,7 +1835,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-phuong"
@@ -1838,7 +1847,7 @@
    "type": "thong_ke",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-vinh"
@@ -1850,7 +1859,7 @@
    "type": "tieng_anh",
    "year": "2026",
    "quota": 2,
-   "issuedAt": "2026-08-29",
+   "issuedAt": "2026-09-19",
    "issuedBy": "u-admin",
    "readers": [
     "u-vinh"
@@ -1865,7 +1874,7 @@
    "stars": 5,
    "comment": "Hiệu đính kỹ, đúng hạn.",
    "by": "u-lananh",
-   "at": "2026-08-23T16:00:00.000Z",
+   "at": "2026-09-13T16:00:00.000Z",
    "readers": []
   },
   {
@@ -1875,7 +1884,7 @@
    "stars": 4,
    "comment": "Phương án hợp lý, bàn giao trễ 4 ngày.",
    "by": "u-lananh",
-   "at": "2026-09-11T16:00:00.000Z",
+   "at": "2026-10-02T16:00:00.000Z",
    "readers": []
   }
  ],
@@ -1888,7 +1897,7 @@
    "body": "Kế hoạch nêu mục tiêu, chỉ tiêu, quy trình hỗ trợ bản thảo và cơ chế hỗ trợ. Giảng viên đọc mục 5.3 (đầu mối hỗ trợ một cửa) và Phụ lục 3 (trạng thái hồ sơ).",
    "url": "",
    "pinned": true,
-   "publishedAt": "2026-09-28",
+   "publishedAt": "2026-10-19",
    "by": "u-admin"
   },
   {
@@ -1899,7 +1908,7 @@
    "body": "1. Cập nhật lý lịch khoa học (ORCID, lĩnh vực).\n2. Tạo hồ sơ cho từng nghiên cứu / bản thảo, mời thành viên nhóm.\n3. Mỗi khi có tiến triển: bấm “Cập nhật tiến độ” (dưới 2 phút).\n4. Cần giúp: “Gửi yêu cầu hỗ trợ”, có thể đề xuất người hỗ trợ còn suất.\n5. Khi người hỗ trợ bàn giao: xác nhận và chấm sao.",
    "url": "",
    "pinned": false,
-   "publishedAt": "2026-09-30",
+   "publishedAt": "2026-10-21",
    "by": "u-admin"
   },
   {
@@ -1910,7 +1919,7 @@
    "body": "Dùng trước khi nộp bài và trước khi đề nghị hỗ trợ kinh phí. Tổng 22 điểm; kết luận Ưu tiên / Có điều kiện / Không đề xuất.",
    "url": "",
    "pinned": false,
-   "publishedAt": "2026-10-08",
+   "publishedAt": "2026-10-29",
    "by": "u-dp"
   },
   {
@@ -1921,8 +1930,19 @@
    "body": "Đăng ký theo nhóm, mang bản thảo đã có kết quả. Có mentor phương pháp và biên tập viên tiếng Anh.",
    "url": "",
    "pinned": false,
-   "publishedAt": "2026-10-23",
+   "publishedAt": "2026-11-13",
    "by": "u-dp"
+  },
+  {
+   "readers": [],
+   "id": "tb-05",
+   "kind": "van_ban",
+   "title": "Quy chế hỗ trợ công bố bài báo khoa học (bản minh họa)",
+   "body": "Bài báo được xét hỗ trợ khi: tạp chí thuộc Scopus / Web of Science hoặc danh mục HĐGSNN; bài ghi đúng tên đơn vị Trường Đại học Thành Đông (Thanh Dong University); giảng viên kê khai tại mục “Kê khai bài báo” kèm ảnh minh chứng.\nMức hỗ trợ (giả định để chạy thử): Q1 30 triệu, Q2 20 triệu, Q3 12 triệu, Q4 8 triệu, Scopus/WoS chưa có Q 5 triệu, tạp chí trong nước 2 triệu; đồng tác giả nhận 50%.\nPhòng KHCN kiểm tra, xác nhận hoặc yêu cầu bổ sung; kinh phí chi theo đợt.",
+   "url": "",
+   "pinned": false,
+   "publishedAt": "2026-10-24",
+   "by": "u-admin"
   }
  ],
  "notifications": [
@@ -1934,7 +1954,7 @@
    ],
    "text": "YC-008: đã bàn giao kết quả — mời xác nhận",
    "href": "#/ho-tro/YC-008",
-   "at": "2026-10-26T11:00:00.000Z",
+   "at": "2026-11-16T11:00:00.000Z",
    "read": false
   },
   {
@@ -1945,7 +1965,7 @@
    ],
    "text": "Bạn được cấp 2 lượt thẻ “Thống kê – phân tích” năm 2026",
    "href": "#/the-ho-tro",
-   "at": "2026-08-29T11:00:00.000Z",
+   "at": "2026-09-19T11:00:00.000Z",
    "read": true
   },
   {
@@ -1956,7 +1976,7 @@
    ],
    "text": "YC-009: TS. Bùi Thanh Sơn được phân công hỗ trợ “Thống kê – phân tích”",
    "href": "#/ho-tro/YC-009",
-   "at": "2026-10-27T11:00:00.000Z",
+   "at": "2026-11-17T11:00:00.000Z",
    "read": false
   },
   {
@@ -1967,7 +1987,7 @@
    ],
    "text": "Yêu cầu mới YC-007: Nộp lại sau từ chối — cần phân công",
    "href": "#/ho-tro/YC-007",
-   "at": "2026-10-27T11:00:00.000Z",
+   "at": "2026-11-17T11:00:00.000Z",
    "read": false
   },
   {
@@ -1978,7 +1998,7 @@
    ],
    "text": "Yêu cầu mới YC-003: Phát triển ý tưởng — cần phân công",
    "href": "#/ho-tro/YC-003",
-   "at": "2026-10-19T11:00:00.000Z",
+   "at": "2026-11-09T11:00:00.000Z",
    "read": true
   },
   {
@@ -1989,14 +2009,69 @@
    ],
    "text": "ThS. Tạ Quang Vinh đăng ký làm người hỗ trợ — cần duyệt",
    "href": "#/quan-tri?tab=nguoi-ho-tro",
-   "at": "2026-10-26T11:00:00.000Z",
+   "at": "2026-11-16T11:00:00.000Z",
+   "read": false
+  },
+  {
+   "id": "n-7",
+   "userId": "u-admin",
+   "readers": [
+    "u-admin"
+   ],
+   "text": "Kê khai bài báo mới KK-002 của TS. Hoàng Lan Anh — cần kiểm tra",
+   "href": "#/ke-khai/KK-002",
+   "at": "2026-11-16T11:00:00.000Z",
+   "read": false
+  },
+  {
+   "id": "n-8",
+   "userId": "u-admin",
+   "readers": [
+    "u-admin"
+   ],
+   "text": "Kê khai bài báo mới KK-007 của ThS. Vũ Thị Mến — cần kiểm tra",
+   "href": "#/ke-khai/KK-007",
+   "at": "2026-11-17T11:00:00.000Z",
+   "read": false
+  },
+  {
+   "id": "n-9",
+   "userId": "u-ha",
+   "readers": [
+    "u-ha"
+   ],
+   "text": "KK-006 đã được xác nhận — mức hỗ trợ 2.000.000 đ",
+   "href": "#/ke-khai/KK-006",
+   "at": "2026-11-14T11:00:00.000Z",
+   "read": false
+  },
+  {
+   "id": "n-10",
+   "userId": "u-ha",
+   "readers": [
+    "u-ha"
+   ],
+   "text": "KK-001: đã chi hỗ trợ 30.000.000 đ",
+   "href": "#/ke-khai/KK-001",
+   "at": "2026-11-08T11:00:00.000Z",
+   "read": true
+  },
+  {
+   "id": "n-11",
+   "userId": "u-khoa",
+   "readers": [
+    "u-khoa"
+   ],
+   "text": "KK-003 cần bổ sung: ảnh trang đầu chưa thấy tên đơn vị của Trường",
+   "href": "#/ke-khai/KK-003",
+   "at": "2026-11-12T11:00:00.000Z",
    "read": false
   }
  ],
  "log": [
   {
    "id": "l-1",
-   "at": "2026-08-29T09:00:00.000Z",
+   "at": "2026-09-19T09:00:00.000Z",
    "by": "u-admin",
    "text": "Cấp 26 thẻ hỗ trợ năm 2026 (thống kê, hiệu đính)",
    "href": "",
@@ -2004,7 +2079,7 @@
   },
   {
    "id": "l-2",
-   "at": "2026-10-19T09:00:00.000Z",
+   "at": "2026-11-09T09:00:00.000Z",
    "by": "u-khoa",
    "text": "Gửi yêu cầu YC-003",
    "href": "#/ho-tro/YC-003",
@@ -2012,11 +2087,526 @@
   },
   {
    "id": "l-3",
-   "at": "2026-10-27T09:00:00.000Z",
+   "at": "2026-11-17T09:00:00.000Z",
    "by": "u-khoa",
    "text": "Gửi yêu cầu YC-007",
    "href": "#/ho-tro/YC-007",
    "readers": []
+  },
+  {
+   "id": "l-4",
+   "at": "2026-11-14T10:00:00.000Z",
+   "by": "u-admin",
+   "text": "Xác nhận kê khai KK-006",
+   "href": "#/ke-khai/KK-006",
+   "readers": []
+  },
+  {
+   "id": "l-5",
+   "at": "2026-11-16T09:00:00.000Z",
+   "by": "u-lananh",
+   "text": "Gửi kê khai bài báo KK-002",
+   "href": "#/ke-khai/KK-002",
+   "readers": []
+  }
+ ],
+ "declarations": [
+  {
+   "id": "KK-001",
+   "ownerId": "u-ha",
+   "readers": [
+    "u-ha"
+   ],
+   "title": "A nurse-led health education model for patients with type 2 diabetes",
+   "doi": "10.9999/demo.2026.001",
+   "journal": "Heliyon",
+   "issn": "2405-8440",
+   "year": 2026,
+   "indexes": [
+    "scopus",
+    "wos_scie"
+   ],
+   "selfQ": "Q1",
+   "rankSource": "sjr",
+   "rankYear": 2025,
+   "role": "chinh_lien_he",
+   "authorsTotal": 4,
+   "authorsUni": 2,
+   "recordId": "HS-009",
+   "articleUrl": "",
+   "files": [
+    {
+     "id": "demo-kk-001-trang-dau",
+     "src": "assets/demo/kk-001-trang-dau.svg",
+     "name": "Trang đầu bài báo.svg",
+     "type": "image/svg+xml",
+     "size": 2041
+    },
+    {
+     "id": "demo-kk-001-danh-muc",
+     "src": "assets/demo/kk-001-danh-muc.svg",
+     "name": "Danh mục tạp chí.svg",
+     "type": "image/svg+xml",
+     "size": 1476
+    }
+   ],
+   "affirmed": true,
+   "affirmedAt": "2026-10-09T09:00:00.000Z",
+   "note": "",
+   "status": "da_chi_tra",
+   "submittedAt": "2026-10-09T09:00:00.000Z",
+   "updatedAt": "2026-11-08T14:00:00.000Z",
+   "review": {
+    "checkerId": "u-admin",
+    "startedAt": "2026-10-10T09:00:00.000Z",
+    "checklist": {
+     "doi": true,
+     "tap_chi": true,
+     "hang_q": true,
+     "vai_tro": true,
+     "don_vi": true,
+     "khong_trung": true,
+     "minh_chung": true
+    },
+    "verifiedQ": "Q1",
+    "verifiedIndexes": [
+     "scopus",
+     "wos_scie"
+    ],
+    "rankSource": "sjr",
+    "rankYear": 2025,
+    "amount": 30000000,
+    "note": "",
+    "decidedAt": "2026-10-14T15:00:00.000Z",
+    "decidedBy": "u-admin",
+    "paidAt": "2026-11-08",
+    "paidRef": "Đợt chi tháng 11/2026 (giả định)"
+   },
+   "history": [
+    {
+     "at": "2026-10-09T09:00:00.000Z",
+     "by": "u-ha",
+     "text": "Gửi kê khai"
+    },
+    {
+     "at": "2026-10-10T09:00:00.000Z",
+     "by": "u-admin",
+     "text": "Nhận kiểm tra"
+    },
+    {
+     "at": "2026-10-14T15:00:00.000Z",
+     "by": "u-admin",
+     "text": "Xác nhận: Q Q1, mức hỗ trợ 30.000.000 đ"
+    },
+    {
+     "at": "2026-11-08T14:00:00.000Z",
+     "by": "u-admin",
+     "text": "Đã chi hỗ trợ 30.000.000 đ — Đợt chi tháng 11/2026 (giả định)"
+    }
+   ]
+  },
+  {
+   "id": "KK-002",
+   "ownerId": "u-lananh",
+   "readers": [
+    "u-lananh"
+   ],
+   "title": "Determinants of green banking adoption in Vietnam",
+   "doi": "10.9999/demo.2026.012",
+   "journal": "Cogent Business & Management",
+   "issn": "2331-1975",
+   "year": 2026,
+   "indexes": [
+    "scopus"
+   ],
+   "selfQ": "Q2",
+   "rankSource": "sjr",
+   "rankYear": 2025,
+   "role": "chinh_lien_he",
+   "authorsTotal": 2,
+   "authorsUni": 2,
+   "recordId": "HS-012",
+   "articleUrl": "",
+   "files": [
+    {
+     "id": "demo-kk-002-trang-dau",
+     "src": "assets/demo/kk-002-trang-dau.svg",
+     "name": "Trang đầu bài báo.svg",
+     "type": "image/svg+xml",
+     "size": 2016
+    },
+    {
+     "id": "demo-kk-002-danh-muc",
+     "src": "assets/demo/kk-002-danh-muc.svg",
+     "name": "Danh mục tạp chí.svg",
+     "type": "image/svg+xml",
+     "size": 1487
+    },
+    {
+     "id": "demo-kk-002-thu-chap-nhan",
+     "src": "assets/demo/kk-002-thu-chap-nhan.svg",
+     "name": "Thư chấp nhận.svg",
+     "type": "image/svg+xml",
+     "size": 1048
+    }
+   ],
+   "affirmed": true,
+   "affirmedAt": "2026-11-16T09:00:00.000Z",
+   "note": "",
+   "status": "cho_kiem_tra",
+   "submittedAt": "2026-11-16T09:00:00.000Z",
+   "updatedAt": "2026-11-16T09:00:00.000Z",
+   "review": {},
+   "history": [
+    {
+     "at": "2026-11-16T09:00:00.000Z",
+     "by": "u-lananh",
+     "text": "Gửi kê khai"
+    }
+   ]
+  },
+  {
+   "id": "KK-003",
+   "ownerId": "u-khoa",
+   "readers": [
+    "u-khoa"
+   ],
+   "title": "Liquidity risk and profitability of Vietnamese commercial banks",
+   "doi": "10.9999/demo.2026.031",
+   "journal": "Asian Journal of Banking Research (minh họa)",
+   "issn": "2345-6789",
+   "year": 2026,
+   "indexes": [
+    "scopus"
+   ],
+   "selfQ": "Q3",
+   "rankSource": "sjr",
+   "rankYear": 2025,
+   "role": "dong_tac_gia",
+   "authorsTotal": 3,
+   "authorsUni": 1,
+   "recordId": "",
+   "articleUrl": "",
+   "files": [
+    {
+     "id": "demo-kk-003-trang-dau",
+     "src": "assets/demo/kk-003-trang-dau.svg",
+     "name": "Trang đầu bài báo.svg",
+     "type": "image/svg+xml",
+     "size": 2145
+    },
+    {
+     "id": "demo-kk-003-danh-muc",
+     "src": "assets/demo/kk-003-danh-muc.svg",
+     "name": "Danh mục tạp chí.svg",
+     "type": "image/svg+xml",
+     "size": 1501
+    }
+   ],
+   "affirmed": true,
+   "affirmedAt": "2026-11-06T09:00:00.000Z",
+   "note": "",
+   "status": "can_bo_sung",
+   "submittedAt": "2026-11-06T09:00:00.000Z",
+   "updatedAt": "2026-11-12T10:00:00.000Z",
+   "review": {
+    "checkerId": "u-admin",
+    "startedAt": "2026-11-07T09:00:00.000Z",
+    "checklist": {
+     "doi": true,
+     "tap_chi": true,
+     "hang_q": true
+    },
+    "requestNote": "Ảnh trang đầu chưa thấy tên đơn vị của Trường. Bổ sung ảnh trang đầu đầy đủ (có phần đơn vị tác giả).",
+    "requestedAt": "2026-11-12T10:00:00.000Z"
+   },
+   "history": [
+    {
+     "at": "2026-11-06T09:00:00.000Z",
+     "by": "u-khoa",
+     "text": "Gửi kê khai"
+    },
+    {
+     "at": "2026-11-07T09:00:00.000Z",
+     "by": "u-admin",
+     "text": "Nhận kiểm tra"
+    },
+    {
+     "at": "2026-11-12T10:00:00.000Z",
+     "by": "u-admin",
+     "text": "Yêu cầu bổ sung: Ảnh trang đầu chưa thấy tên đơn vị của Trường. Bổ sung ảnh trang đầu đầy đủ (có phần đơn vị tác giả)."
+    }
+   ]
+  },
+  {
+   "id": "KK-004",
+   "ownerId": "u-duc",
+   "readers": [
+    "u-duc"
+   ],
+   "title": "Pharmacist-led medication review in patients with chronic kidney disease",
+   "doi": "10.9999/demo.2026.044",
+   "journal": "Journal of Demo Pharmacy Practice (minh họa)",
+   "issn": "3456-7890",
+   "year": 2026,
+   "indexes": [
+    "scopus"
+   ],
+   "selfQ": "Q2",
+   "rankSource": "sjr",
+   "rankYear": 2025,
+   "role": "chinh",
+   "authorsTotal": 3,
+   "authorsUni": 2,
+   "recordId": "HS-014",
+   "articleUrl": "",
+   "files": [
+    {
+     "id": "demo-kk-004-trang-dau",
+     "src": "assets/demo/kk-004-trang-dau.svg",
+     "name": "Trang đầu bài báo.svg",
+     "type": "image/svg+xml",
+     "size": 2073
+    },
+    {
+     "id": "demo-kk-004-danh-muc",
+     "src": "assets/demo/kk-004-danh-muc.svg",
+     "name": "Danh mục tạp chí.svg",
+     "type": "image/svg+xml",
+     "size": 1501
+    }
+   ],
+   "affirmed": true,
+   "affirmedAt": "2026-10-29T09:00:00.000Z",
+   "note": "",
+   "status": "tu_choi",
+   "submittedAt": "2026-10-29T09:00:00.000Z",
+   "updatedAt": "2026-11-03T15:00:00.000Z",
+   "review": {
+    "checkerId": "u-admin",
+    "startedAt": "2026-10-30T09:00:00.000Z",
+    "checklist": {
+     "doi": true
+    },
+    "rejectReason": "Tạp chí không còn trong danh mục Scopus tại thời điểm bài xuất bản (dữ liệu giả định).",
+    "decidedAt": "2026-11-03T15:00:00.000Z",
+    "decidedBy": "u-admin"
+   },
+   "history": [
+    {
+     "at": "2026-10-29T09:00:00.000Z",
+     "by": "u-duc",
+     "text": "Gửi kê khai"
+    },
+    {
+     "at": "2026-10-30T09:00:00.000Z",
+     "by": "u-admin",
+     "text": "Nhận kiểm tra"
+    },
+    {
+     "at": "2026-11-03T15:00:00.000Z",
+     "by": "u-admin",
+     "text": "Từ chối: Tạp chí không còn trong danh mục Scopus tại thời điểm bài xuất bản (dữ liệu giả định)."
+    }
+   ]
+  },
+  {
+   "id": "KK-005",
+   "ownerId": "u-hong",
+   "readers": [
+    "u-hong"
+   ],
+   "title": "Simulation-based training and clinical reasoning of final-year nursing students",
+   "doi": "10.9999/demo.2026.052",
+   "journal": "BMC Medical Education",
+   "issn": "1472-6920",
+   "year": 2026,
+   "indexes": [
+    "scopus",
+    "wos_scie"
+   ],
+   "selfQ": "Q1",
+   "rankSource": "jcr",
+   "rankYear": 2025,
+   "role": "chinh_lien_he",
+   "authorsTotal": 5,
+   "authorsUni": 3,
+   "recordId": "",
+   "articleUrl": "",
+   "files": [
+    {
+     "id": "demo-kk-005-trang-dau",
+     "src": "assets/demo/kk-005-trang-dau.svg",
+     "name": "Trang đầu bài báo.svg",
+     "type": "image/svg+xml",
+     "size": 2078
+    },
+    {
+     "id": "demo-kk-005-danh-muc",
+     "src": "assets/demo/kk-005-danh-muc.svg",
+     "name": "Danh mục tạp chí.svg",
+     "type": "image/svg+xml",
+     "size": 1490
+    }
+   ],
+   "affirmed": true,
+   "affirmedAt": "2026-11-13T09:00:00.000Z",
+   "note": "",
+   "status": "dang_kiem_tra",
+   "submittedAt": "2026-11-13T09:00:00.000Z",
+   "updatedAt": "2026-11-14T09:00:00.000Z",
+   "review": {
+    "checkerId": "u-admin",
+    "startedAt": "2026-11-14T09:00:00.000Z",
+    "checklist": {
+     "doi": true,
+     "tap_chi": true,
+     "hang_q": true
+    }
+   },
+   "history": [
+    {
+     "at": "2026-11-13T09:00:00.000Z",
+     "by": "u-hong",
+     "text": "Gửi kê khai"
+    },
+    {
+     "at": "2026-11-14T09:00:00.000Z",
+     "by": "u-admin",
+     "text": "Nhận kiểm tra"
+    }
+   ]
+  },
+  {
+   "id": "KK-006",
+   "ownerId": "u-ha",
+   "readers": [
+    "u-ha"
+   ],
+   "title": "Tuân thủ điều trị tăng huyết áp của người bệnh tại trạm y tế xã",
+   "doi": "10.9999/demo.2026.066",
+   "journal": "Tạp chí Y học Việt Nam",
+   "issn": "1859-1868",
+   "year": 2026,
+   "indexes": [
+    "hdgsnn"
+   ],
+   "selfQ": "khong",
+   "rankSource": "khac",
+   "rankYear": 2026,
+   "role": "chinh",
+   "authorsTotal": 3,
+   "authorsUni": 3,
+   "recordId": "HS-001",
+   "articleUrl": "",
+   "files": [
+    {
+     "id": "demo-kk-006-trang-dau",
+     "src": "assets/demo/kk-006-trang-dau.svg",
+     "name": "Trang đầu bài báo.svg",
+     "type": "image/svg+xml",
+     "size": 2072
+    }
+   ],
+   "affirmed": true,
+   "affirmedAt": "2026-11-09T09:00:00.000Z",
+   "note": "",
+   "status": "da_xac_nhan",
+   "submittedAt": "2026-11-09T09:00:00.000Z",
+   "updatedAt": "2026-11-14T15:00:00.000Z",
+   "review": {
+    "checkerId": "u-admin",
+    "startedAt": "2026-11-10T09:00:00.000Z",
+    "checklist": {
+     "doi": true,
+     "tap_chi": true,
+     "hang_q": true,
+     "vai_tro": true,
+     "don_vi": true,
+     "khong_trung": true,
+     "minh_chung": true
+    },
+    "verifiedQ": "khong",
+    "verifiedIndexes": [
+     "hdgsnn"
+    ],
+    "rankSource": "khac",
+    "rankYear": 2026,
+    "amount": 2000000,
+    "note": "",
+    "decidedAt": "2026-11-14T15:00:00.000Z",
+    "decidedBy": "u-admin"
+   },
+   "history": [
+    {
+     "at": "2026-11-09T09:00:00.000Z",
+     "by": "u-ha",
+     "text": "Gửi kê khai"
+    },
+    {
+     "at": "2026-11-10T09:00:00.000Z",
+     "by": "u-admin",
+     "text": "Nhận kiểm tra"
+    },
+    {
+     "at": "2026-11-14T15:00:00.000Z",
+     "by": "u-admin",
+     "text": "Xác nhận: Q khong, mức hỗ trợ 2.000.000 đ"
+    }
+   ]
+  },
+  {
+   "id": "KK-007",
+   "ownerId": "u-men",
+   "readers": [
+    "u-men"
+   ],
+   "title": "Determinants of green banking adoption in Vietnam",
+   "doi": "10.9999/demo.2026.012",
+   "journal": "Cogent Business & Management",
+   "issn": "2331-1975",
+   "year": 2026,
+   "indexes": [
+    "scopus"
+   ],
+   "selfQ": "Q2",
+   "rankSource": "sjr",
+   "rankYear": 2025,
+   "role": "dong_tac_gia",
+   "authorsTotal": 2,
+   "authorsUni": 2,
+   "recordId": "",
+   "articleUrl": "",
+   "files": [
+    {
+     "id": "demo-kk-007-trang-dau",
+     "src": "assets/demo/kk-007-trang-dau.svg",
+     "name": "Trang đầu bài báo.svg",
+     "type": "image/svg+xml",
+     "size": 2016
+    },
+    {
+     "id": "demo-kk-007-danh-muc",
+     "src": "assets/demo/kk-007-danh-muc.svg",
+     "name": "Danh mục tạp chí.svg",
+     "type": "image/svg+xml",
+     "size": 1487
+    }
+   ],
+   "affirmed": true,
+   "affirmedAt": "2026-11-17T09:00:00.000Z",
+   "note": "Đồng tác giả với TS. Hoàng Lan Anh (KK-002).",
+   "status": "cho_kiem_tra",
+   "submittedAt": "2026-11-17T09:00:00.000Z",
+   "updatedAt": "2026-11-17T09:00:00.000Z",
+   "review": {},
+   "history": [
+    {
+     "at": "2026-11-17T09:00:00.000Z",
+     "by": "u-men",
+     "text": "Gửi kê khai"
+    }
+   ]
   }
  ]
 }

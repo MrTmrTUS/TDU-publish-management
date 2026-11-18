@@ -11,6 +11,9 @@ window.APP_CONFIG = {
   BACKEND: "demo",
   DEMO_DATA_URL: "data/demo.json",
 
+  // Tên đơn vị giảng viên phải ghi đúng trên bài báo (hiện ở ô cam kết khi kê khai, và dùng để dò đơn vị khi đối chiếu DOI)
+  AFFILIATION_NAMES: ["Trường Đại học Thành Đông", "Thanh Dong University"],
+
   // Chỉ cho đăng ký bằng email có đuôi này (để trống = cho mọi email). Ví dụ: ["thanhdong.edu.vn"]
   ALLOWED_EMAIL_DOMAINS: [],
 

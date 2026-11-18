@@ -34,8 +34,41 @@
   const NOTICE_KINDS = [["thong_bao", "Thông báo"], ["van_ban", "Văn bản"], ["bieu_mau", "Biểu mẫu"], ["huong_dan", "Hướng dẫn"]];
   const SUPPORTER_STATUS = [["cho_duyet", "Chờ duyệt", "warn"], ["da_duyet", "Đang nhận việc", "good"], ["tam_ngung", "Tạm ngừng nhận việc", "muted"], ["tu_choi", "Không duyệt", "crit"]];
 
+  /* ---------- Kê khai bài báo để nhận hỗ trợ theo quy chế ---------- */
+  const DECL_STATUS = [
+    ["cho_kiem_tra", "Chờ kiểm tra", "info"], ["dang_kiem_tra", "Đang kiểm tra", "info"], ["can_bo_sung", "Cần bổ sung", "warn"],
+    ["da_xac_nhan", "Đã xác nhận", "good"], ["da_chi_tra", "Đã chi hỗ trợ", "good"], ["tu_choi", "Từ chối", "crit"], ["da_rut", "Đã rút", "muted"]
+  ];
+  const DECL_OPEN = ["cho_kiem_tra", "dang_kiem_tra", "can_bo_sung"];
+  const DECL_EDITABLE = ["cho_kiem_tra", "can_bo_sung"]; // giảng viên còn sửa / rút được
+  const INDEXES = [["scopus", "Scopus"], ["wos_scie", "WoS – SCIE"], ["wos_ssci", "WoS – SSCI"], ["wos_ahci", "WoS – AHCI"], ["wos_esci", "WoS – ESCI"],
+    ["hdgsnn", "Danh mục HĐGSNN (trong nước)"], ["khac", "Khác"]];
+  const DECL_Q = [["Q1", "Q1"], ["Q2", "Q2"], ["Q3", "Q3"], ["Q4", "Q4"], ["khong", "Chưa xếp hạng / không có Q"]];
+  const AUTHOR_ROLES = [["chinh_lien_he", "Tác giả chính kiêm tác giả liên hệ"], ["chinh", "Tác giả chính (đứng đầu)"], ["lien_he", "Tác giả liên hệ"], ["dong_tac_gia", "Đồng tác giả"]];
+  const RANK_SOURCES = [["sjr", "SJR (Scimago)"], ["jcr", "JCR (Clarivate)"], ["khac", "Nguồn khác"]];
+  const CHECKLIST = [
+    ["doi", "DOI mở được và đúng bài báo đã khai"], ["tap_chi", "Tạp chí thuộc danh mục đã khai (Scopus / WoS…) tại thời điểm xuất bản"],
+    ["hang_q", "Hạng Q đúng theo nguồn xếp hạng"], ["vai_tro", "Vai trò tác giả đúng như kê khai"],
+    ["don_vi", "Bài báo ghi đúng tên đơn vị của Trường"], ["khong_trung", "Không trùng kê khai hoặc nguồn chi khác"], ["minh_chung", "Minh chứng rõ ràng, đọc được"]
+  ];
+  const DOI_RE = /^10\.\d{4,9}\/\S+$/;
+  const normDoi = s => String(s || "").trim().replace(/^(https?:\/\/)?(dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
+  /* Mức hỗ trợ gợi ý theo bảng mức trong quy chế (Quản trị › Danh mục): tạp chí quốc tế theo hạng Q, trong nước theo mức riêng;
+     đồng tác giả nhận theo tỷ lệ phần trăm. Quản trị viên luôn có thể sửa mức khi xác nhận. */
+  function suggestAmount(d, rates, q) {
+    rates = rates || {};
+    const idx = d.indexes || [];
+    const intl = idx.some(x => x === "scopus" || x.startsWith("wos_"));
+    let base = 0;
+    if (intl) base = Number(rates[q || d.selfQ] || 0);
+    else if (idx.includes("hdgsnn")) base = Number(rates.trong_nuoc || 0);
+    const pct = d.role === "dong_tac_gia" ? Number(rates.coAuthorPct == null ? 100 : rates.coAuthorPct) : 100;
+    return Math.round(base * pct / 100);
+  }
+
   const DEFAULT_SETTINGS = {
     units: [], staleDays: 30, soonDays: 7, triageWorkdays: 5, resubmitDays: 30, holidays: [],
+    rewardRates: { Q1: 0, Q2: 0, Q3: 0, Q4: 0, khong: 0, trong_nuoc: 0, coAuthorPct: 100 },
     // Gói hỗ trợ (Kế hoạch mục 5.3); needsCard = phải dùng thẻ hỗ trợ (cách B)
     supportTypes: [
       { code: "y_tuong", label: "Phát triển ý tưởng", needsCard: false }, { code: "de_cuong", label: "Hoàn thiện đề cương", needsCard: false },
@@ -48,6 +81,7 @@
 
   const map = arr => Object.fromEntries(arr.map(a => [a[0], a]));
   const S = map(STATUSES), PH = map(PHASES), SS = map(SUPPORT_STATUS), Q = map(QUARTILES), R = map(ROLES), NK = map(NOTICE_KINDS), SPS = map(SUPPORTER_STATUS);
+  const DS = map(DECL_STATUS), IX = map(INDEXES), DQ = map(DECL_Q), AR = map(AUTHOR_ROLES), RS = map(RANK_SOURCES);
   const statusLabel = k => (S[k] || [])[1] || "";
   const phaseOf = k => (S[k] || [])[2] || "";
 
@@ -130,5 +164,6 @@
 
   window.Domain = { TZ, ROLES, PHASES, STATUSES, SUPPORT_STATUS, SUPPORT_OPEN, SLOT_TAKING, QUARTILES, NOTICE_KINDS, SUPPORTER_STATUS,
     S, PH, SS, Q, R, NK, SPS, statusLabel, phaseOf, DEFAULT_SETTINGS, T,
+    DECL_STATUS, DECL_OPEN, DECL_EDITABLE, INDEXES, DECL_Q, AUTHOR_ROLES, RANK_SOURCES, CHECKLIST, DS, IX, DQ, AR, RS, DOI_RE, normDoi, suggestAmount,
     supportFacts, supporterLoad, cardUsage, recordFlags, dueState, profileCompleteness };
 })();

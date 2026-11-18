@@ -3,9 +3,10 @@
    "supabase" — dùng thật: tài khoản qua Supabase Auth, dữ liệu trong bảng app_data, phân quyền bằng RLS (supabase/schema.sql). */
 (function () {
   const CFG = window.APP_CONFIG;
-  const COLLECTIONS = ["supporters", "records", "supports", "cards", "ratings", "notices", "notifications", "log"];
+  const COLLECTIONS = ["supporters", "records", "supports", "cards", "ratings", "notices", "notifications", "log", "declarations"];
   const APPEND_ONLY = ["notifications", "log", "ratings"];
-  const DEMO_VERSION = 3;
+  const DEMO_VERSION = 4;
+  const BUCKET = "minh-chung"; // kho tệp minh chứng trên Supabase Storage
   const K_DB = "tdu-cong:db", K_SESSION = "tdu-cong:session";
 
   const ls = {
@@ -22,6 +23,31 @@
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
   }
+  /* Tệp minh chứng của bản demo: lưu trong IndexedDB của trình duyệt (dung lượng lớn hơn localStorage nhiều) */
+  const idb = (() => {
+    let dbp = null;
+    const open = () => dbp || (dbp = new Promise((ok, fail) => {
+      const r = indexedDB.open("tdu-cong-files", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("files");
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => fail(r.error);
+    }));
+    const run = async (mode, fn) => {
+      const db = await open();
+      return new Promise((ok, fail) => {
+        const t = db.transaction("files", mode), req = fn(t.objectStore("files"));
+        t.oncomplete = () => ok(req ? req.result : undefined);
+        t.onerror = () => fail(t.error);
+        t.onabort = () => fail(t.error || new Error("Không lưu được tệp (bộ nhớ trình duyệt đầy?)"));
+      });
+    };
+    return { put: (k, v) => run("readwrite", st => st.put(v, k)), get: k => run("readonly", st => st.get(k)),
+      del: k => run("readwrite", st => st.delete(k)), clear: () => run("readwrite", st => st.clear()) };
+  })();
+  const urlCache = new Map();
+  const fileId = () => "f-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const safeName = n => String(n || "tep").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^\w.-]+/g, "_").slice(-80);
+
   const upsert = (list, item) => { const i = list.findIndex(x => x.id === item.id); if (i >= 0) list[i] = item; else list.push(item); };
   const emptyDb = () => { const d = { meta: { version: DEMO_VERSION }, settings: {}, users: [], passwords: {} }; COLLECTIONS.forEach(c => { d[c] = []; }); return d; };
   const emailOk = email => {
@@ -82,9 +108,29 @@
       async saveUser(u) { upsert(db.users, u); persist(); },
       async saveSettings(s) { db.settings = s; persist(); },
       async reload() { },
+      /* Tệp minh chứng: trả về "tham chiếu" lưu cùng bản ghi; ảnh mẫu của dữ liệu demo dùng ref.src (tệp tĩnh) */
+      async putFile(blob, meta) {
+        const ref = { id: fileId(), name: meta.name || "tep", type: blob.type || meta.type || "", size: blob.size };
+        try { await idb.put(ref.id, blob); }
+        catch (e) { throw new Error("Trình duyệt không cho lưu tệp minh chứng (bộ nhớ đầy hoặc chế độ riêng tư)."); }
+        return ref;
+      },
+      async fileUrl(ref) {
+        if (ref.src) return ref.src;
+        if (urlCache.has(ref.id)) return urlCache.get(ref.id);
+        const blob = await idb.get(ref.id).catch(() => null);
+        if (!blob) return "";
+        const url = URL.createObjectURL(blob);
+        urlCache.set(ref.id, url);
+        return url;
+      },
+      async removeFile(ref) { if (!ref.src) await idb.del(ref.id).catch(() => {}); },
       exportAll() { const out = JSON.parse(JSON.stringify(db)); delete out.passwords; return out; },
-      async replaceAll(obj) { const pw = db.passwords; db = Object.assign(emptyDb(), obj); db.passwords = obj.passwords || pw; persist(); },
-      async resetDemo() { ls.del(K_DB); ss.del(K_SESSION); await seed(); }
+      async replaceAll(obj) {  // bản sao lưu từ phiên bản cũ vẫn giữ được sau khi tải lại trang (không bị nạp lại dữ liệu mẫu)
+        const pw = db.passwords; db = Object.assign(emptyDb(), obj); db.passwords = obj.passwords || pw;
+        db.meta = Object.assign({}, obj.meta, { version: DEMO_VERSION }); persist();
+      },
+      async resetDemo() { ls.del(K_DB); ss.del(K_SESSION); await idb.clear().catch(() => {}); urlCache.clear(); await seed(); }
     };
   }
 
@@ -155,6 +201,22 @@
         arr.forEach(o => upsert(data[col], o));
       },
       async remove(col, id) { check(await client.from("app_data").delete().eq("collection", col).eq("id", id)); data[col] = data[col].filter(x => x.id !== id); },
+      async nextCode(prefix) { return check(await client.rpc("next_code", { p: prefix })); },
+      /* Tệp minh chứng trên Supabase Storage, thư mục riêng của từng người (RLS ở storage.objects) */
+      async putFile(blob, meta) {
+        const id = fileId(), path = `${meRow.id}/${id}-${safeName(meta.name)}`;
+        check(await client.storage.from(BUCKET).upload(path, blob, { contentType: blob.type || meta.type || "application/octet-stream", upsert: false }));
+        return { id, path, name: meta.name || "tep", type: blob.type || meta.type || "", size: blob.size };
+      },
+      async fileUrl(ref) {
+        if (ref.src) return ref.src;
+        const hit = urlCache.get(ref.id);
+        if (hit && hit.until > Date.now()) return hit.url;
+        const d = check(await client.storage.from(BUCKET).createSignedUrl(ref.path, 3600));
+        urlCache.set(ref.id, { url: d.signedUrl, until: Date.now() + 50 * 60 * 1000 });
+        return d.signedUrl;
+      },
+      async removeFile(ref) { if (ref.path) await client.storage.from(BUCKET).remove([ref.path]); },
       async saveUser(u) {
         const { id, email, status, roles, createdAt, ...profile } = u;
         check(await client.from("app_users").update({ profile, status, roles }).eq("id", id));

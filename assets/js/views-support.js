@@ -125,8 +125,7 @@
         cardId = c.id;
       }
       if (v.proposedSupporterId) { const sp = App.supporter(v.proposedSupporterId); if (!sp || App.supporterLoad(sp).free <= 0) throw new Error("Người hỗ trợ này đã hết suất, không đặt được. Hãy chọn người khác hoặc để điều phối viên chọn."); }
-      const nums = App.all("supports").map(x => parseInt(String(x.id).replace(/^YC-/, ""), 10)).filter(n => !isNaN(n));
-      const rec = { id: "YC-" + String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, "0"), recordId: v.recordId, type: v.type, detail: v.detail, requesterId: me.id,
+      const rec = { id: await App.nextCode("YC-", "supports"), recordId: v.recordId, type: v.type, detail: v.detail, requesterId: me.id,
         proposedSupporterId: v.proposedSupporterId, supporterId: "", coordinatorId: "", cardId, status: "cho_duyet", createdAt: now(), due: "", history: [] };
       await App.saveSupport(rec, `Gửi yêu cầu “${App.typeLabel(v.type)}”${v.proposedSupporterId ? `, đề xuất ${App.userName(v.proposedSupporterId)}` : ""}${cardId ? ", dùng 1 lượt thẻ" : ""}`);
       await App.notify(coordIds(), `Yêu cầu mới ${rec.id}: ${App.typeLabel(v.type)} — cần phân công`, "#/ho-tro/" + rec.id);

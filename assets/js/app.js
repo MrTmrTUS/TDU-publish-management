@@ -33,6 +33,13 @@
     supporter(userId) { return App.all("supporters").find(s => s.userId === userId); },
     supporterLoad(sp) { return supporterLoad(sp, App.all("supports")); },
     cardUsage(c) { return cardUsage(c, App.all("supports")); },
+    /* Cấp mã kế tiếp (HS-001, YC-001, KK-001). Chế độ Supabase dùng bộ đếm phía máy chủ (hàm next_code),
+       vì mỗi người chỉ đọc được một phần dữ liệu nên không tự tính mã lớn nhất được. */
+    async nextCode(prefix, col) {
+      if (S().nextCode) return S().nextCode(prefix);
+      const nums = App.all(col).map(x => String(x.id)).filter(id => id.startsWith(prefix)).map(id => parseInt(id.slice(prefix.length), 10)).filter(n => !isNaN(n));
+      return prefix + String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, "0");
+    },
     flags(r) { return recordFlags(r, App.all("supports"), App.settings(), App.state.today); },
     supportFacts(s) { return supportFacts(s, App.settings(), App.state.today); },
 
@@ -44,6 +51,9 @@
     seesAll() { return App.isCoord() || App.isLeader(); },
     isSupporter() { const sp = App.supporter(App.me().id); return !!sp && ["da_duyet", "tam_ngung"].includes(sp.status); },
     canSee(obj) { return App.seesAll() || (obj.readers || []).includes(App.me().id); },
+    /* Kê khai bài báo: người khai, quản trị viên (kiểm tra / xác nhận) và lãnh đạo (chỉ xem) */
+    canSeeDecl(d) { return App.isAdmin() || App.isLeader() || d.ownerId === App.me().id; },
+    visibleDecls() { return App.all("declarations").filter(App.canSeeDecl); },
     isTeam(r) { const me = App.me().id; return r.ownerId === me || (r.memberIds || []).includes(me); },
     canEditRecord(r) { return App.isTeam(r) || App.isCoord(); },
     canSeeFiles(r) { return App.isTeam(r) || App.isCoord() || App.all("supports").some(s => s.recordId === r.id && s.supporterId === App.me().id); },
@@ -119,7 +129,8 @@
     chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
     gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13a7.5 7.5 0 0 0 0-2l2-1.5-2-3.4-2.4.9a7.5 7.5 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.4-.9-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.5 2 3.4 2.4-.9a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.4.9 2-3.4z",
     file: "M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M8 13h8M8 17h6",
-    menu: "M3 6h18M3 12h18M3 18h18"
+    menu: "M3 6h18M3 12h18M3 18h18",
+    award: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.9L7 22l5-3 5 3-1.5-8.1M12 6.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"
   };
   const icon = (k, size = 18) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
   App.icon = icon;
@@ -128,7 +139,7 @@
   const ROUTES = [
     [/^\/$/, "home"], [/^\/ly-lich$/, "profile"], [/^\/ly-lich\/([^/]+)$/, "profile"], [/^\/nha-khoa-hoc$/, "directory"],
     [/^\/ho-so$/, "records"], [/^\/ho-so\/([^/]+)$/, "record"], [/^\/ho-tro$/, "supports"], [/^\/ho-tro\/([^/]+)$/, "support"],
-    [/^\/nguoi-ho-tro$/, "supporters"], [/^\/the-ho-tro$/, "cards"], [/^\/thong-bao$/, "notices"], [/^\/bao-cao$/, "reports"], [/^\/quan-tri$/, "admin"]
+    [/^\/nguoi-ho-tro$/, "supporters"], [/^\/the-ho-tro$/, "cards"], [/^\/ke-khai$/, "declarations"], [/^\/ke-khai\/([^/]+)$/, "declaration"], [/^\/thong-bao$/, "notices"], [/^\/bao-cao$/, "reports"], [/^\/quan-tri$/, "admin"]
   ];
   const parseHash = () => {
     const [path, qs] = (location.hash.replace(/^#/, "") || "/").split("?");
@@ -141,10 +152,13 @@
     const sups = App.visibleSupports();
     const todoSup = sups.filter(s => (App.isCoord() && s.status === "cho_duyet") || (s.supporterId === me && ["cho_nhan", "dang_xu_ly"].includes(s.status))
       || (s.requesterId === me && s.status === "cho_xac_nhan")).length;
+    const decls = App.all("declarations");
+    const todoDecl = App.isAdmin() ? decls.filter(d => d.status === "cho_kiem_tra" || (d.status === "dang_kiem_tra" && (d.review || {}).checkerId === me)).length
+      : decls.filter(d => d.ownerId === me && d.status === "can_bo_sung").length;
     const pendingUsers = App.isAdmin() ? App.users().filter(u => u.status === "pending").length + App.all("supporters").filter(s => s.status === "cho_duyet").length : 0;
     const items = [
       ["#/", "home", "Trang của tôi"], ["#/ly-lich", "user", "Lý lịch khoa học"], ["#/ho-so", "folder", "Hồ sơ nghiên cứu"],
-      ["#/ho-tro", "help", "Yêu cầu hỗ trợ", todoSup], ["#/nguoi-ho-tro", "people", "Người hỗ trợ"], ["#/the-ho-tro", "card", "Thẻ hỗ trợ"],
+      ["#/ho-tro", "help", "Yêu cầu hỗ trợ", todoSup], ["#/nguoi-ho-tro", "people", "Người hỗ trợ"], ["#/the-ho-tro", "card", "Thẻ hỗ trợ"], ["#/ke-khai", "award", "Kê khai bài báo", todoDecl],
       ["#/thong-bao", "file", "Thông báo & văn bản"]
     ];
     if (App.seesAll() || App.isAdmin()) items.push(["#/bao-cao", "chart", "Báo cáo"]);
@@ -211,7 +225,15 @@
     document.getElementById("logoutBtn").onclick = async () => { await S().signOut(); location.hash = "#/"; render(); };
   }
 
+  // Khi thay nội dung, ô đang nhập bị gỡ ra → trình duyệt bắn "blur"/"change" → bộ lọc gọi vẽ lại lồng vào giữa chừng (lỗi DOM).
+  // Chặn vẽ lồng: ghi nhận lại và vẽ thêm một lần sau khi lần đang vẽ xong.
   function render() {
+    if (render.busy) { render.again = true; return; }
+    render.busy = true;
+    try { draw(); } finally { render.busy = false; }
+    if (render.again) { render.again = false; render(); }
+  }
+  function draw() {
     App.state.today = T.today();
     const me = S().me();
     if (!me) return renderAuth();

@@ -7,7 +7,7 @@ createdb "$DB"
 trap 'dropdb "$DB"' EXIT
 psql -q -v ON_ERROR_STOP=1 -d "$DB" -f 00_supabase_shim.sql
 psql -q -v ON_ERROR_STOP=1 -d "$DB" -f ../schema.sql 2>/dev/null
-OUT=$(psql -q -d "$DB" -f 02_rls_tests.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -E "PASS|FAIL|ERROR" || true)
+OUT=$(for f in 0[2-9]_*.sql; do psql -q -d "$DB" -f "$f" 2>&1; done | sed 's/^psql:[^ ]* NOTICE:  //' | grep -E "PASS|FAIL|ERROR" || true)
 echo "$OUT"
 PASS=$(grep -c PASS <<<"$OUT" || true); BAD=$(grep -cE "FAIL|ERROR" <<<"$OUT" || true)
 echo "---- $PASS PASS, $BAD FAIL/ERROR"
