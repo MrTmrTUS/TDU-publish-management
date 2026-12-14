@@ -130,6 +130,7 @@
     gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13a7.5 7.5 0 0 0 0-2l2-1.5-2-3.4-2.4.9a7.5 7.5 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.4-.9-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.5 2 3.4 2.4-.9a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.4.9 2-3.4z",
     file: "M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M8 13h8M8 17h6",
     menu: "M3 6h18M3 12h18M3 18h18",
+    book: "M12 6.5C10.5 5.2 8.2 4.5 5 4.5H3v14h2c3.2 0 5.5.7 7 2 1.5-1.3 3.8-2 7-2h2v-14h-2c-3.2 0-5.5.7-7 2zM12 6.5v14",
     award: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.9L7 22l5-3 5 3-1.5-8.1M12 6.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"
   };
   const icon = (k, size = 18) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
@@ -159,7 +160,7 @@
     const items = [
       ["#/", "home", "Trang của tôi"], ["#/ly-lich", "user", "Lý lịch khoa học"], ["#/ho-so", "folder", "Hồ sơ nghiên cứu"],
       ["#/ho-tro", "help", "Yêu cầu hỗ trợ", todoSup], ["#/nguoi-ho-tro", "people", "Người hỗ trợ"], ["#/the-ho-tro", "card", "Thẻ hỗ trợ"], ["#/ke-khai", "award", "Kê khai bài báo", todoDecl],
-      ["#/thong-bao", "file", "Thông báo & văn bản"]
+      ["#/thong-bao", "file", "Thông báo & văn bản"], ["cam-nang/", "book", "Cẩm nang công bố"]
     ];
     if (App.seesAll() || App.isAdmin()) items.push(["#/bao-cao", "chart", "Báo cáo"]);
     if (App.isAdmin()) items.push(["#/quan-tri", "gear", "Quản trị", pendingUsers]);
@@ -265,7 +266,8 @@
           <div class="field"><label for="ap">Mật khẩu</label><input id="ap" name="password" type="password" autocomplete="current-password" required></div>
           <p class="form-error" role="alert" hidden></p>
           <button class="btn primary" type="submit">Đăng nhập</button></form>
-          ${demo ? `<div class="demo-box"><p><b>Bản demo:</b> bấm một tài khoản để đăng nhập (mật khẩu chung <code>Tdu@2026</code>).</p><div class="demo-accs">${demoAcc}</div></div>` : ""}`
+          ${demo ? `<div class="demo-box"><p><b>Bản demo:</b> bấm một tài khoản để đăng nhập (mật khẩu chung <code>Tdu@2026</code>).</p><div class="demo-accs">${demoAcc}</div></div>` : ""}
+          <p class="muted" style="margin:16px 0 0;font-size:14px;text-align:center">Tra cứu không cần đăng nhập: <a href="cam-nang/">Cẩm nang điện tử công bố quốc tế</a></p>`
         : `<form id="authForm" novalidate class="auth-form">
           <p class="muted" style="margin:0">Đăng ký bằng email của trường. Tài khoản dùng được sau khi quản trị viên duyệt.</p>
           <div class="field"><label for="rn">Họ và tên <span class="req">*</span></label><input id="rn" name="name" required autocomplete="name"></div>

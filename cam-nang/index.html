@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cẩm nang điện tử công bố quốc tế</title>
+  <meta name="description" content="Cẩm nang điện tử hướng dẫn công bố quốc tế của Trường Đại học Thành Đông: giải đáp vướng mắc, xu hướng nghiên cứu, tìm tạp chí mục tiêu, bảng kiểm trước khi nộp bài.">
+  <meta name="theme-color" content="#262a5c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23262a5c'/%3E%3Cpath d='M9 8h10a4 4 0 0 1 4 4v12H13a4 4 0 0 1-4-4z' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M13 13h6M13 17h6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/cam-nang.css?v=20261214">
+</head>
+<body>
+  <a class="skip" href="#app">Bỏ qua, đến nội dung chính</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#/">Cẩm nang điện tử công bố quốc tế</a>
+      <span class="school">Trường Đại học Thành Đông</span>
+    </div>
+    <nav class="nav" aria-label="Mục chính">
+      <div class="wrap nav-in">
+        <a href="#/" data-nav="">Trang chủ</a>
+        <a href="#/hoi-dap" data-nav="hoi-dap">Hỏi đáp</a>
+        <a href="#/huong-dan" data-nav="huong-dan">Hướng dẫn</a>
+        <a href="#/xu-huong" data-nav="xu-huong">Xu hướng</a>
+        <a href="#/tap-chi" data-nav="tap-chi">Tìm tạp chí</a>
+        <a href="#/bang-kiem" data-nav="bang-kiem">Bảng kiểm</a>
+        <a href="#/thuat-ngu" data-nav="thuat-ngu">Thuật ngữ</a>
+        <a href="#/quy-dinh" data-nav="quy-dinh">Quy định</a>
+        <a href="#/tu-kiem-tra" data-nav="tu-kiem-tra">Tự kiểm tra</a>
+        <a href="#/gioi-thieu" data-nav="gioi-thieu">Giới thiệu</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="band">
+    <div class="wrap">
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <label class="band-title" for="q">Nhập câu hỏi, ngành hoặc ý tưởng nghiên cứu</label>
+        <div class="search-box">
+          <input id="q" name="q" type="search" maxlength="300" placeholder="Ví dụ: Công bố thông tin ESG và hiệu quả doanh nghiệp"
+                 role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
+          <button type="submit" class="btn-search">Tìm</button>
+          <ul id="suggest" class="suggest" role="listbox" aria-label="Gợi ý" hidden></ul>
+        </div>
+      </form>
+      <p class="examples">Thử:
+        <a href="#/tim?q=Theory%20v%C3%A0%20conceptual%20framework%20kh%C3%A1c%20nhau%20th%E1%BA%BF%20n%C3%A0o%3F">Theory và conceptual framework khác nhau thế nào?</a>
+        <a href="#/tim?q=K%E1%BA%BF%20to%C3%A1n">Kế toán</a>
+        <a href="#/tim?q=C%C3%B4ng%20b%E1%BB%91%20th%C3%B4ng%20tin%20ESG%20v%C3%A0%20hi%E1%BB%87u%20qu%E1%BA%A3%20doanh%20nghi%E1%BB%87p">Công bố thông tin ESG và hiệu quả doanh nghiệp</a>
+        <a href="#/tim?q=B%E1%BA%A3ng%20ki%E1%BB%83m%20tr%C6%B0%E1%BB%9Bc%20khi%20n%E1%BB%99p%20b%C3%A0i">Bảng kiểm trước khi nộp bài</a>
+      </p>
+    </div>
+  </div>
+
+  <main id="app" class="wrap" tabindex="-1">
+    <noscript><p class="alert">Cẩm nang cần bật JavaScript để chạy.</p></noscript>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p id="foot-info">Cẩm nang điện tử công bố quốc tế — Trường Đại học Thành Đông.</p>
+      <p><a id="link-cong" href="../">Cổng hỗ trợ và quản lý nghiên cứu</a> · <a href="#/gioi-thieu">Giới thiệu, dữ liệu và giới hạn</a></p>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/config.js?v=20261214" defer></script>
+  <script src="data/nganh.js?v=20261214" defer></script>
+  <script src="data/tu-dien.js?v=20261214" defer></script>
+  <script src="data/hoi-dap-1.js?v=20261214" defer></script>
+  <script src="data/hoi-dap-2.js?v=20261214" defer></script>
+  <script src="data/huong-dan.js?v=20261214" defer></script>
+  <script src="data/thuat-ngu.js?v=20261214" defer></script>
+  <script src="data/bang-kiem.js?v=20261214" defer></script>
+  <script src="data/quy-dinh.js?v=20261214" defer></script>
+  <script src="data/trac-nghiem.js?v=20261214" defer></script>
+  <script src="assets/js/util.js?v=20261214" defer></script>
+  <script src="assets/js/text.js?v=20261214" defer></script>
+  <script src="assets/js/api.js?v=20261214" defer></script>
+  <script src="assets/js/ui.js?v=20261214" defer></script>
+  <script src="assets/js/f-trend.js?v=20261214" defer></script>
+  <script src="assets/js/f-journal.js?v=20261214" defer></script>
+  <script src="assets/js/f-check.js?v=20261214" defer></script>
+  <script src="assets/js/pages.js?v=20261214" defer></script>
+  <script src="assets/js/app.js?v=20261214" defer></script>
+</body>
+</html>
