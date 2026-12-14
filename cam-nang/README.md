@@ -77,6 +77,7 @@ cam-nang/
 ├── assets/
 │   ├── config.js         cấu hình
 │   ├── cam-nang.css      giao diện (máy tính, điện thoại, bản in)
+│   ├── img/              logo Trường (dải tiêu đề), biểu tượng trang
 │   └── js/
 │       ├── util.js       hàm dùng chung, lưu trữ trên trình duyệt
 │       ├── text.js       bỏ dấu, nhận diện ý định, đổi Việt → Anh, chấm điểm câu hỏi
